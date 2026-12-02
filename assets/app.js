@@ -11,6 +11,7 @@
     onbun: { title: 'Onbun', files: ['onbun-kit', 'island'] },
   };
   const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>';
+  const GITHUB_MARK = '<svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>';
   const COPY_MARK = `<span class="copy-mark" aria-hidden="true">${COPY}<svg class="copy-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><svg class="copy-error" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></span>`;
   const DOWNLOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>';
   const library = $('.library');
@@ -26,6 +27,7 @@
   const filter = $('select', library);
   const search = $('.search', library);
   const guideLink = $('.guide-link', component);
+  const componentRepo = $('.component-repo', component);
   const preview = $('.preview', component);
   const media = $('.preview-media', preview);
   const controls = $('.preview-controls', component);
@@ -167,7 +169,10 @@
           ${thumb(file)}
           <h2>${esc(file.title)}</h2>
         </a>
-        <button class="icon-btn card-copy" data-copy-prompt="${file.name}" aria-label="Copy prompt for ${esc(file.title)}" title="Copy prompt">${COPY_MARK}</button>
+        <div class="card-actions">
+          ${file.repo ? `<a class="icon-btn gh-link" href="${esc(file.repo)}" target="_blank" rel="noopener" aria-label="${esc(file.title)} source on GitHub" title="View source on GitHub">${GITHUB_MARK}</a>` : ''}
+          <button class="icon-btn card-copy" data-copy-prompt="${file.name}" aria-label="Copy prompt for ${esc(file.title)}" title="Copy prompt">${COPY_MARK}</button>
+        </div>
       </article>`).join('');
     const empty = $('.empty', library);
     empty.textContent = visible.length ? '' : 'No guides found.';
@@ -197,6 +202,9 @@
     guideLink.title = 'Open technical guide';
     guideLink.setAttribute('aria-label', `${file.title} · Open technical guide`);
     $('span', guideLink).textContent = file.title;
+    componentRepo.hidden = !file.repo;
+    if (file.repo) componentRepo.href = file.repo;
+    componentRepo.setAttribute('aria-label', `${file.title} source on GitHub`);
     preview.hidden = shots.length === 0;
     controls.hidden = shots.length < 2;
     if (shots.length) renderShot();

@@ -115,7 +115,14 @@ body[data-view=home] .top { display: none }
 .card { position: relative; min-width: 0 }
 .card-link { display: block; color: inherit; text-decoration: none; border-radius: 16px }
 .card h2 { display: flex; align-items: center; min-height: 48px; margin: 2px 48px 0 0; padding: 4px 3px; font: 500 15px/1.3 var(--ui); letter-spacing: -.015em }
-.card-copy { position: absolute; bottom: 1px; right: 0 }
+.card-actions { position: absolute; bottom: 1px; right: 0; display: flex }
+.card:has(.gh-link) h2 { margin-inline-end: 92px }
+.gh-link { color: #fff; border-radius: 10px }
+.gh-link:hover { color: #fff; opacity: .78 }
+.gh-link[hidden] { display: none }
+.gh-mark { width: 17px; height: 17px; fill: currentColor; stroke: none }
+.top .gh-link { width: 44px; justify-content: center; margin-inline-start: -22px; color: #fff }
+.component-actions { display: flex; align-items: center; gap: 6px }
 .thumb { position: relative; display: grid; place-items: center; aspect-ratio: 4/3; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel) }
 .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease }
 .card-link:hover img { transform: scale(1.025) }

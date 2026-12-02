@@ -10,6 +10,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORDER = ['agents', 'design', 'components', 'platform', 'writing'];
 const FEATURED = 'house-style';
 const SITE_URL = 'https://mathieudvv.github.io/dotmd/';
+const GITHUB = 'https://github.com/MathieuDvv/';
+// Public repository each component comes from. Soma has no public repo; Onbun's source is private, so it links to its releases repo.
+const REPOS = {
+  Peek: ['agents-popover', 'command-bar', 'dither', 'liquid-metal', 'metal-nav', 'new-tab', 'notch', 'page-color', 'pass-card'],
+  loocal: ['composer-trays', 'destination-bar', 'errand-bots', 'live-activity', 'model-selector', 'personas', 'tool-capsules', 'voice-mode'],
+  Midna: ['midna-desktop'],
+  'WinMore-releases': ['island', 'onbun-kit'],
+};
+const REPO_OF = Object.fromEntries(Object.entries(REPOS).flatMap(([repo, names]) => names.map(name => [name, GITHUB + repo])));
 const { render, esc } = globalThis.DotMD;
 const ASSET_SETS = {
   'errand-bots': 'loocal-agents',
@@ -111,11 +120,12 @@ for (const file of files) {
   entries.push({
     name: meta.name, title, description: meta.description, category, path, guide: `dist/guides/${meta.name}.html`,
     lines: text.split('\n').length, bytes: Buffer.byteLength(text),
-    featured: meta.name === FEATURED, previews: previews[meta.name] || [], text,
+    featured: meta.name === FEATURED, repo: REPO_OF[meta.name], previews: previews[meta.name] || [], text,
   });
 }
 const names = new Set();
 for (const e of entries) { if (names.has(e.name)) throw new Error(`duplicate name ${e.name}`); names.add(e.name); }
+for (const name of Object.keys(REPO_OF)) if (!names.has(name)) throw new Error(`REPOS refer to unknown guide ${name}`);
 for (const [name, shots] of Object.entries(previews)) {
   if (!names.has(name)) throw new Error(`previews refer to unknown guide ${name}`);
   for (const shot of shots) {
