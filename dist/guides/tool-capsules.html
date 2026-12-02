@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Tool islands. Glossy capsules set inline in a monochrome prompt, one per tool, connector or attachment, each painted edge to edge with a tiny scene of the app it stands for (a scrap of map for Maps, a ruled page with today's date for Calendar). The one splash of colour on the page. Use for AI composers, mentions and any structured token living in free text.">
+  <title>Tool islands · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/tool-capsules.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/tool-capsules">← Tool islands preview</a>
+      <a href="../../#/icons/loocal-islands">Icon assets</a>
+      <a href="../../md/components/tool-capsules.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="tool-islands">Tool islands</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-chat-dark.jpg">Maps and Calendar islands in a prompt</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-map-widget.jpg">What a Maps island brings back</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">The page is monochrome, and the islands are where the colour lives. A tool, connector or attachment becomes a small capsule <em>inside</em> the prompt, between words, so you can say where it matters: &quot;find a quiet café ⟦Maps⟧ that doesn't clash with ⟦Calendar⟧&quot;. The model reads them by name.</p>
+<p>They are <strong>not flat tints</strong>. Each island is a little rounded object, lit like an app icon (a gloss across the top, shade gathering underneath, a lit upper rim and a darker lower one), with a miniature scene of its app painted edge to edge under the name.</p>
+<h2 id="scenes-and-colours">Scenes and colours</h2>
+<p>Gradient stops run top to bottom, with no outline.</p>
+<div class="table"><table><thead><tr><th>Island</th><th>Stops</th><th>Scene</th></tr></thead><tbody><tr><td>Maps</td><td><code>#7BDD72 → #34B556</code></td><td>a scrap of street map: land, a park, the sea on the right, streets, a highway, a red pin</td></tr><tr><td>Calendar</td><td><code>#FF6F61 → #E5302A</code></td><td>a ruled page with a red top edge and today's date fading off the end</td></tr><tr><td>Reminders</td><td><code>#FFB24A → #FF7A1C</code></td><td>faint rules and the three coloured list dots</td></tr><tr><td>Web</td><td><code>#5BBDFF → #1A73F0</code></td><td>Safari blue with a globe's meridians showing through</td></tr><tr><td>Clipboard</td><td><code>#BE96FF → #7D4AEA</code></td><td>lavender with two copied sheets stacked at the end</td></tr><tr><td>Files</td><td><code>#FFE07A → #F6C12E</code></td><td>a notepad: yellow top, ruled paper below</td></tr><tr><td>Photos</td><td><code>#FFB86B → #FF5E8E → #A86DFF</code></td><td>a tilted instant print of the actual photo</td></tr><tr><td>Wikipedia</td><td><code>#F7F7F7 → #DCDCDC</code></td><td>an encyclopedia page with faint lines of text</td></tr><tr><td>MCP</td><td><code>#5ADBCB → #14968F</code></td><td>a deep teal circuit board</td></tr><tr><td>Translate</td><td><code>#938CFF → #4F46E5</code></td><td>letters from other scripts floating behind</td></tr><tr><td>Integrations</td><td>the app's own colours (Claude <code>#E69476 → #C8613C</code>, GitHub <code>#3A424B → #161B22</code> …)</td><td>the app's mark along the end</td></tr></tbody></table></div>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Inline and atomic.</strong> In storage it's a marker, <code>⟦id⟧</code>. On screen it's an image attachment, so the same capsule renders in the text field, in sent messages and in chips. Backspace removes it whole, and long-press drags it elsewhere in the text.</li><li><strong>Readable over busy art.</strong> A soft glow sits behind the name, and there's room at the end for part of the scene to show (the date, the dots).</li><li><strong>Scope = this message.</strong> Deleting an island turns the tool off. Nothing persists silently.</li><li><strong>Typed words can become islands.</strong> A recognised tool name in the draft is tappable and turns into its island.</li><li><strong>Attachments float above the prompt.</strong> Their island in the text <em>points</em> to them.</li><li><strong>Results come back as widgets</strong> right after the reply's first paragraph: a map with numbered places and distances, a calculation, a translation.</li><li><strong>Fold the plumbing.</strong> Tool calls collapse to one grey line, &quot;Used 2 tools&quot;, or a live &quot;Reading your calendar ›&quot; while running, which opens to show each step and its sources.</li></ul>
+<sub>Distilled from Loocal's <code>Islands.swift</code> and <code>IslandArt.swift</code>. Captured in the iOS Simulator (demo mode).</sub>
+    </article>
+  </main>
+</body>
+</html>

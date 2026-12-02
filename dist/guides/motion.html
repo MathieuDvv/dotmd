@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Motion language. One expo-out curve, short durations, pressed controls that squeeze, morphs between states, slow ambient loops capped at 24–30 fps that pause when hidden, and strict reduced-motion support. Use when animating anything in this style.">
+  <title>Motion · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/design/motion.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/motion">← Motion preview</a>
+      
+      <a href="../../md/design/motion.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="motion">Motion</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/page-color.gif">Chrome following the page's colour</a> · Peek · README media</li></ul>
+<p class="lede">Motion should feel physical and short. Things settle quickly and never bounce for show. Ambient loops are slow enough that you only notice them after a while.</p>
+<h2 id="curves">Curves</h2>
+<pre><code class="language-css">:root{
+  --ease:  cubic-bezier(.22, 1, .36, 1);   /* default for everything: fades, slides, pops */
+  --morph: cubic-bezier(.2, .85, .2, 1);   /* shape changes: island resize, radius, position */
+  --spring: cubic-bezier(.3, 1.45, .45, 1); /* rare: one small overshoot for a celebratory pop */
+  --exit:  cubic-bezier(.4, 0, 1, 1);      /* leaving the screen */
+}</code></pre>
+<p>SwiftUI: <code>.snappy(duration: 0.2)</code> for state, <code>.spring(response: 0.3, dampingFraction: 0.7)</code> for presses. Core Animation: <code>CAMediaTimingFunction(controlPoints: 0.22, 1, 0.36, 1)</code>.</p>
+<h2 id="durations">Durations</h2>
+<div class="table"><table><thead><tr><th>What</th><th>Duration</th><th>Detail</th></tr></thead><tbody><tr><td>Press</td><td>0.2s</td><td>scale <code>.96–.97</code>, opacity <code>.8–.85</code></td></tr><tr><td>Hover fill / colour</td><td>0.2s</td><td>background and colour only</td></tr><tr><td>Fade in</td><td>0.2s</td><td>optional <code>translateY(4–6px)</code> → 0 over 0.23s</td></tr><tr><td>Slide (tabs, panes)</td><td>0.23s</td><td>horizontal offset → 0</td></tr><tr><td>Pop in (chips, buttons appearing)</td><td>0.22s</td><td>from <code>scale(.85)</code>, opacity reaches 1 at 80%</td></tr><tr><td>Morph (island, sheet)</td><td>0.42s</td><td>width, height, radius, top together on <code>--morph</code></td></tr><tr><td>Content swap inside a morph</td><td>out 0.1–0.12s, in 0.2s with 0.06–0.09s delay</td><td>old content leaves before the shape finishes</td></tr><tr><td>Theme / background crossfade</td><td>0.2–0.32s</td><td>animate from the <em>presented</em> colour, not the model value</td></tr><tr><td>Ambient loop</td><td>6–26s per cycle</td><td>sway ±0.6°, globe turn 26s</td></tr></tbody></table></div>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Press feedback on every tappable thing.</strong> Squeeze and dim, then release with a spring.</li><li><strong>Morph, don't swap.</strong> When a control becomes a panel, animate the container's size and radius, cross-fade the content, and keep the anchor edge fixed (<code>transform-origin: 50% 0</code>).</li><li><strong>Interrupting is safe.</strong> Start a new animation from the current presented value so nothing snaps.</li><li><strong>Ambient loops are budgeted.</strong> Cap canvas loops at 24–30 fps (<code>if (now - last &lt; 33) return</code>), stop when <code>document.hidden</code> or the window is occluded, and stop when off-screen (<code>IntersectionObserver</code>).</li><li><strong>A pause control for continuous motion.</strong> Anything that moves for more than 5 seconds can be paused. Make the art itself the button with an <code>aria-label</code> of &quot;Pause …&quot; / &quot;Play …&quot;.</li><li><strong>Reduced motion means none.</strong> Under <code>prefers-reduced-motion: reduce</code> (or <code>accessibilityDisplayShouldReduceMotion</code>), render the final frame. Use no transitions and skip the animation.</li><li><strong>Speed tells state.</strong> A looping effect can encode state through its speed: 0.6× at rest, 1× on hover, 2.4× for a moment after a click.</li><li><strong>Short taps never ripple decoration.</strong> Decorative layers react only through an explicit hook (<code>summon(x, y)</code>), never through raw pointer events that pass through controls.</li></ul>
+<h2 id="snippets">Snippets</h2>
+<pre><code class="language-css">.pressable{transition:transform .2s var(--ease),opacity .2s var(--ease)}
+.pressable:active{transform:scale(.97);opacity:.85}
+
+.pop-in{animation:pop .22s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}80%{opacity:1}to{transform:none}}
+
+.fade-in{animation:fade .23s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}</code></pre>
+<pre><code class="language-js">// A budgeted ambient loop: 30 fps max, paused when hidden or off-screen, respects reduced motion.
+function ambient(el, draw, fps = 30) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let id = 0, last = 0, visible = true, t = 0;
+  const tick = now =&gt; {
+    id = 0;
+    if (now - last &gt;= 1000 / fps) { t += (now - (last || now)) / 1000; last = now; draw(t); }
+    schedule();
+  };
+  const schedule = () =&gt; { if (!id &amp;&amp; visible &amp;&amp; !document.hidden &amp;&amp; !reduce.matches) id = requestAnimationFrame(tick); };
+  new IntersectionObserver(([e]) =&gt; { visible = e.isIntersecting; last = 0; schedule(); }).observe(el);
+  document.addEventListener('visibilitychange', () =&gt; { last = 0; schedule(); });
+  reduce.addEventListener('change', () =&gt; { draw(t); schedule(); });
+  draw(0); schedule();
+  return { stop() { cancelAnimationFrame(id); id = 0; visible = false; } };
+}</code></pre>
+<sub>Distilled from Peek's <code>BrowserMotion</code>, Soma's stylesheet, Loocal's <code>PressStyle</code>, the Onbun island and Peek's metallic rim.</sub>
+    </article>
+  </main>
+</body>
+</html>

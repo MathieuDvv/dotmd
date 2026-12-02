@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Settings sheet. A full-height black page with a serif title and a close ×, rows with a title, a grey current value and a chevron that push sub-pages with a back arrow, uppercase mono group labels, choices as pill chips (the picked one white with a check), and credits at the end, all over a faint ASCII ocean. Use for settings, preferences and sub-menus in this style.">
+  <title>Settings sheet · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/settings-sheet.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/settings-sheet">← Settings sheet preview</a>
+      
+      <a href="../../md/components/settings-sheet.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="settings-sheet">Settings sheet</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-settings.jpg">Settings above the ASCII backdrop</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-appearance.jpg">The Appearance sheet</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-focus-nav.jpg">Focus shortcuts above the main navigation</a> · Soma · web, sample data</li></ul>
+<p class="lede">Settings in this style are a <strong>page</strong>, not a grouped iOS list. There's a serif title, plain rows separated by hairlines, and choices as pills.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li><strong>Title</strong>: serif, ~38 px (&quot;Settings&quot;, &quot;Appearance&quot;). Close × on the right, and a back ‹ on the left in sub-pages.</li><li><strong>Row</strong>: title (17 px), the current value under it in grey (&quot;Dark · Male body&quot;), and a chevron on the right. Rows are divided by <code>1px</code> hairlines with no card or background.</li><li><strong>Group label</strong>: mono uppercase, tracked, tertiary (&quot;SOMA AGENT&quot;, &quot;THIRD-PARTY PROVIDERS&quot;, &quot;CREDITS&quot;).</li><li><strong>Choice chips</strong>: pills with a hairline border. The picked chip is filled white with black text and a ✓. They wrap across lines (languages: English, Français, Deutsch, Español, Português (Brasil), 日本語, 简体中文, Italiano).</li><li><strong>Toggle row</strong>: title, a grey description in two lines max, and a switch on the right.</li><li><strong>Disabled controls</strong> say why, in a grey line under them (&quot;Available once you connect your health data.&quot;).</li><li><strong>Credits</strong> last: model and library credits with links and licences. Then a quiet underlined text action (&quot;Replay onboarding&quot;).</li><li><strong>Background</strong>: the ASCII ocean in colour at very low opacity. Content stays readable on pure black.</li></ul>
+<h2 id="loocal-variant">Loocal variant</h2>
+<p>Loocal groups rows into <strong>rounded cards</strong> (radius ~26, hairline) with a 44 pt round icon well on the left (Models, Personas, Voice, Memory, Integrations / Appearance, Shortcuts &amp; Siri), each row having a value line under its title. It closes with a footer line, &quot;Loocal runs entirely on this iPhone.&quot; Its title is Instrument Serif.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>Each row shows its current value. You should never have to open it to know.</li><li>Two-level depth at most: the page, then one sub-page.</li><li>Pills for 2–8 choices, rows for anything with more.</li><li>Explain disabled things in place, and never hide them.</li></ul>
+<sub>Distilled from Soma's <code>SettingsPanel.tsx</code> and Loocal's <code>SettingsView.swift</code>. Captured live (Soma, web) and in the iOS Simulator (Loocal).</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Onboarding. Four full-screen steps with a live 3D body picker, notification and data choices, a gesture guide, segmented progress and an ASCII ocean backdrop. Body and data choices are saved when the page dissolves into home. Use for first-run flows that need an illustration choice and explicit consent.">
+  <title>Onboarding · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/onboarding.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/onboarding">← Onboarding preview</a>
+      
+      <a href="../../md/components/onboarding.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="onboarding">Onboarding</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-onboard-male.jpg">The body picker with the male illustration</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-onboard-female.jpg">The same step with the female illustration</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-onboard-1.jpg">Welcome and progress</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-onboard-consent.jpg">Notification and data consent choices</a> · Soma · web, sample data</li></ul>
+<p class="lede">Four steps lead into home with a dissolve. Soma saves the body and data choices when you tap <strong>Begin</strong>.</p>
+<div class="table"><table><thead><tr><th>Step</th><th>Headline</th><th>Content</th></tr></thead><tbody><tr><td>1</td><td><strong>Welcome.</strong></td><td>One line: &quot;Soma turns your wearable into one summary, one body and one conversation. Nothing to set up.&quot;</td></tr><tr><td>2</td><td><strong>Which body feels like you?</strong></td><td>The 3D body, large. <strong>Male</strong> / <strong>Female</strong> pills swap the model live. &quot;Only the illustration changes. Your measurements stay the same, and you can switch in Settings.&quot;</td></tr><tr><td>3</td><td><strong>Before we start.</strong></td><td>Notifications toggle, a required consent checkbox (what is sent, to whom, why) and an optional one for third-party AI. Continue stays disabled until the required box is ticked.</td></tr><tr><td>4</td><td><strong>That’s all there is.</strong></td><td>Three gesture tips (Tap, Drag and pinch, Ask) and the <strong>Begin</strong> button.</td></tr></tbody></table></div>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li><strong>Progress</strong>: four short segments centred at the top. Done steps are white, the current one is longer, and future ones are grey. There's a back arrow on the left from step 2.</li><li><strong>Headline</strong>: Instrument Serif-style serif, ~44 px, sentence with a full stop.</li><li><strong>Body copy</strong>: one paragraph in secondary grey.</li><li><strong>Continue</strong>: a full-width capsule, 56 px tall, black with a hairline and a soft glow, the label left-aligned and → on the right.</li><li><strong>Background</strong>: the ASCII ocean (see <code>ascii-field</code>) in a different hue per step, faint.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>One decision per screen, and every choice can be changed later (say where).</li><li>Consent is explicit, named and specific. It's never pre-ticked or bundled.</li><li>Save body and data choices at the last step. Turning on notifications can open the system permission prompt immediately.</li><li>Exit with a dissolve into the home screen, not a slide.</li></ul>
+<sub>Distilled from Soma's <code>Onboarding.tsx</code>. Captured live (web, &quot;Replay onboarding&quot; in Settings).</sub>
+    </article>
+  </main>
+</body>
+</html>

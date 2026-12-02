@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="The island. A small OLED-black pill that rests in a corner or at the top edge, shows the single most important thing, and morphs into a card on hover or tap. Use for now-playing, status, quick actions, site navigation or any floating compact surface.">
+  <title>Island · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/island.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/island">← Island preview</a>
+      
+      <a href="../../md/components/island.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="island">Island</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/onbun-island-rest.jpg">At rest, held up by Tenaga</a> · onbun.app · live</li><li><a href="../../previews/img/onbun-island-open.jpg">Hovered: the player</a> · onbun.app · live</li></ul>
+<p class="lede">A black pill that lives at the edge of the screen. At rest it shows one thing: the song that's playing, a pairing code, or just the wordmark. On hover or tap it <strong>morphs</strong>. Its width, height and radius animate together while the content cross-fades. Collapsing is the same morph in reverse.</p>
+<h2 id="anatomy">Anatomy</h2>
+<pre><code class="language-text">rest (232 × 48, r 25)          expanded (348 × ~190, r 26)
+╭───────────────────────────╮   ╭──────────────────────────────────╮
+│ ● Title           ▮▮▮     │   │ wordmark        status        –  │
+╰───────────────────────────╯   │ ▢  Night Drive               ▶   │
+ cover  label     activity      │    Ghost Signal                  │
+                                │ 🔈 ───────────●──────    40%      │
+                                ╰──────────────────────────────────╯</code></pre>
+<ul><li><strong>Rest</strong>: a 28px round cover or glyph, a label in medium weight with tight tracking, and an activity indicator (three 2px bars) on the right.</li><li><strong>Expanded</strong>: a header row (wordmark, muted status, collapse button &quot;–&quot;), the content, and a footer row of small text actions.</li><li><strong>Modes</strong> live on one element as <code>data-mode=&quot;rest|player|menu|pairing&quot;</code>. Each mode has its own size.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<ul><li>Rests docked at one of <strong>eight anchors</strong>: four corners and the midpoint of each edge. Dragging snaps it to the nearest one, it remembers the dock across launches, and it falls back to the primary display if that monitor is gone.</li><li>Expands on hover (desktop) or tap (touch). Collapses on pointer leave, <code>Esc</code>, or the &quot;–&quot; button. Panels that need input (settings, connection) stay open until closed.</li><li>Rest shows the <strong>most important thing</strong>. While music plays it shows the album cover, the title, and a waveform in the cover's dominant colour, or white if that colour is close to black. With nothing to show, it's an empty pill.</li><li>Transient states (a pairing request) take over the pill as a card with one clear action and a small Decline.</li><li><code>transform-origin: 50% 0</code>, so it grows away from the edge it's docked to.</li></ul>
+<h2 id="tokens">Tokens</h2>
+<pre><code class="language-css">.island{
+  --text:#f1f1f3; --secondary:#a6a6af; --row:#161619; --control:#242429;
+  background:#09090b; color:var(--text);
+  border:1px solid #ffffff34; box-shadow:0 8px 30px #0006;
+  overflow:hidden; contain:layout paint; font-size:12px; line-height:1.3;
+}</code></pre>
+<h2 id="code">Code</h2>
+<pre><code class="language-html">&lt;nav class=&quot;island&quot; data-mode=&quot;rest&quot; aria-label=&quot;Island&quot;&gt;
+  &lt;button class=&quot;rest&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Open island&quot;&gt;
+    &lt;span class=&quot;cover&quot;&gt;&lt;/span&gt;&lt;strong&gt;Night Drive&lt;/strong&gt;
+    &lt;span class=&quot;bars playing&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class=&quot;details&quot;&gt;
+    &lt;header&gt;&lt;span class=&quot;mark&quot;&gt;dot&lt;/span&gt;&lt;span class=&quot;status&quot;&gt;Now playing&lt;/span&gt;&lt;button data-close aria-label=&quot;Collapse&quot;&gt;–&lt;/button&gt;&lt;/header&gt;
+    &lt;div class=&quot;song&quot;&gt;&lt;span class=&quot;art&quot;&gt;&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Night Drive&lt;/strong&gt;&lt;small&gt;Ghost Signal&lt;/small&gt;&lt;/div&gt;&lt;button class=&quot;play&quot; aria-label=&quot;Pause&quot;&gt;❚❚&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;links&quot;&gt;&lt;a href=&quot;#&quot;&gt;Library&lt;small&gt;Find your next app&lt;/small&gt;&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Guide&lt;small&gt;How it works&lt;/small&gt;&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+<pre><code class="language-css">.island{position:fixed;left:50%;top:16px;translate:-50% 0;transform-origin:50% 0;width:232px;height:48px;border-radius:25px;
+  transition:width .42s var(--morph),height .42s var(--morph),border-radius .42s var(--morph)}
+.island[data-mode=open]{width:348px;height:190px;border-radius:26px}
+.island .rest,.island .details{position:absolute}
+.island .rest{inset:7px 9px;display:flex;align-items:center;gap:11px;text-align:left;transition:opacity .12s ease .12s}
+.island .details{left:17px;right:17px;top:14px;opacity:0;visibility:hidden;transform:translateY(5px) scale(.97);transform-origin:top center;pointer-events:none;transition:opacity .1s,transform .2s}
+.island[data-mode=open] .rest{opacity:0;visibility:hidden;transition-delay:0s}
+.island[data-mode=open] .details{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s ease .09s,transform .32s var(--morph) .06s}
+.cover{width:28px;height:28px;border-radius:50%;background:#ededf0;flex:none}
+.rest strong{flex:1;font-weight:600;font-size:15px;letter-spacing:-.4px}
+.bars{display:flex;gap:2px;align-items:center;margin-right:9px}
+.bars i{width:2px;height:3px;border-radius:2px;background:#aaa}
+.bars.playing i{height:10px;background:var(--wave,#dedee4);animation:lv 1s ease-in-out infinite alternate}
+.bars.playing i:nth-child(2){height:5px;animation-delay:-.5s}.bars.playing i:nth-child(3){height:8px;animation-delay:-.2s}
+@keyframes lv{to{height:3px}}
+.details header{display:flex;align-items:center;gap:8px;height:23px}
+.details .mark{flex:1;font-weight:600;font-size:15px;letter-spacing:-.4px}.details .status{font-size:9px;color:var(--secondary)}
+.details header button{min-width:24px;min-height:24px;border-radius:6px;color:var(--secondary)}.details header button:hover{background:var(--control)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.links a{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:11px;background:var(--row);text-decoration:none;font-size:11.5px}
+.links a:hover{background:var(--control)}.links small{font-size:10px;color:var(--secondary)}</code></pre>
+<pre><code class="language-js">const island = document.querySelector('.island');
+const set = m =&gt; { island.dataset.mode = m; island.querySelector('.rest').setAttribute('aria-expanded', m !== 'rest'); };
+island.addEventListener('pointerenter', e =&gt; e.pointerType === 'mouse' &amp;&amp; set('open'));
+island.addEventListener('pointerleave', e =&gt; e.pointerType === 'mouse' &amp;&amp; set('rest'));
+island.querySelector('.rest').addEventListener('click', () =&gt; set('open'));
+island.querySelector('[data-close]').addEventListener('click', e =&gt; { e.stopPropagation(); set('rest'); });
+addEventListener('keydown', e =&gt; e.key === 'Escape' &amp;&amp; set('rest'));</code></pre>
+<h3 id="dominant-colour-for-the-waveform">Dominant colour for the waveform</h3>
+<pre><code class="language-js">// Most common colour after coarse quantisation, so a header band beats thin margins and text.
+function dominant(img) {
+  const c = new OffscreenCanvas(48, 16), g = c.getContext('2d'); g.drawImage(img, 0, 0, 48, 16);
+  const d = g.getImageData(0, 0, 48, 16).data, b = new Map();
+  for (let i = 0; i &lt; d.length; i += 4) { const k = (d[i] &gt;&gt; 4) &lt;&lt; 8 | (d[i+1] &gt;&gt; 4) &lt;&lt; 4 | d[i+2] &gt;&gt; 4; const e = b.get(k) || [0,0,0,0]; e[0]++; e[1]+=d[i]; e[2]+=d[i+1]; e[3]+=d[i+2]; b.set(k, e); }
+  const [n, r, gg, bb] = [...b.values()].sort((x, y) =&gt; y[0] - x[0])[0];
+  const rgb = [r/n, gg/n, bb/n], lum = (.2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]) / 255;
+  return lum &lt; .12 ? '#ffffff' : `rgb(${rgb.map(Math.round)})`;   // near-black covers fall back to white
+}</code></pre>
+<h2 id="native">Native</h2>
+<ul><li><strong>SwiftUI</strong>: one <code>RoundedRectangle(cornerRadius:style: .continuous)</code> whose frame animates with <code>.spring(response: 0.42, dampingFraction: 0.86)</code>. Content goes in a <code>ZStack</code> with <code>.transition(.opacity.combined(with: .scale(0.97, anchor: .top)))</code>. On iOS, the Dynamic Island / Live Activity version follows the same rest → expanded split.</li><li><strong>Windows (WPF/WinUI)</strong>: a borderless, topmost, layered window with <code>CornerRadius</code> matching the pill. A visibility guard re-docks it if the OS moves it, and pauses while the user drags.</li></ul>
+<sub>Distilled from the Onbun PC island and the onbun.app navigation island.</sub>
+    </article>
+  </main>
+</body>
+</html>

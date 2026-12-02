@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Peek-style command bar with a pill-shaped input, an unbroken list of icon-led results, and compact keyboard controls at the bottom. Use for launchers, browser omniboxes, and app-wide search.">
+  <title>Command bar · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/command-bar.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/command-bar">← Command bar preview</a>
+      
+      <a href="../../md/components/command-bar.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="command-bar">Command bar</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/command-bar.gif">⌘K over GitHub</a> · Peek · README media</li><li><a href="../../previews/img/quick-peek.gif">Quick Peek from any app</a> · Peek · README media</li></ul>
+<p class="lede">A floating charcoal rectangle holds one search pill, one continuous list, and a quiet line of keyboard hints. The captures on this page show the actual Peek command bar and Quick Peek. Press <strong>⌘K</strong> on the <a href="../../#/command-bar">dot.md component page</a> to try the site implementation.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="table"><table><thead><tr><th>Element</th><th>Implementation</th></tr></thead><tbody><tr><td>Panel</td><td>A floating rectangle around 640 px wide on desktop, with continuous 20 px corners, a charcoal surface, a hairline edge, and a soft shadow. Leave room around it on narrow screens.</td></tr><tr><td>Search pill</td><td>Inset 8 px across the top. Use a quieter raised fill, a 48 px height, and fully rounded ends. Place a globe on the left, the single-line field in the middle, and a 32 px Run button with an upward arrow and a chrome ring on the right.</td></tr><tr><td>Results</td><td>One list, with no visible section headings or badges. Use a small leading glyph and a single line of text, truncated if needed. The selected row has a lighter charcoal fill and rounded corners. Keep the row height around 36 px.</td></tr><tr><td>Footer</td><td>Put <code>↑↓ Select</code>, <code>↵ Run</code>, and <code>esc Close</code> at the bottom. Use small type with slightly stronger key symbols. In dot.md, the Escape hint reads <strong>Clear</strong> while the field contains a query.</td></tr></tbody></table></div>
+<p>The dark Peek capture gives approximate fills of <code>#1c1c1e</code> for the panel, <code>#252527</code> for the input capsule, and <code>#2b2b2e</code> for the selected row. Keep the metallic treatment on Run so the search field and results can stay matte.</p>
+<h2 id="behaviour">Behaviour</h2>
+<div class="table"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>⌘</kbd><kbd>K</kbd> or <kbd>Ctrl</kbd><kbd>K</kbd></td><td>Open the palette and focus the search field.</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move the selection, wrapping at either end.</td></tr><tr><td><kbd>Enter</kbd></td><td>Run the selected result. The arrow button does the same thing.</td></tr><tr><td><kbd>⌘</kbd><kbd>Enter</kbd></td><td>Open a matching destination in a new tab.</td></tr><tr><td><kbd>Esc</kbd></td><td>Clear the field, then close when it is empty.</td></tr><tr><td><kbd>/</kbd></td><td>Focus the page search when no field is focused.</td></tr></tbody></table></div>
+<ul><li>A typed query produces a web-search result, followed by relevant local matches. In dot.md, those matches come from guides, icons, and recently opened pages.</li><li>A supported calculation or conversion appears inline above the search result.</li><li>Selecting the current page closes the palette and leaves the page in place.</li><li>Update local results as the user types. Keep focus in the field and use the active result to communicate selection to assistive technology.</li></ul>
+<sub>Based on Peek’s <code>CommandBar.swift</code> and the real Peek and Quick Peek captures.</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Connected page colour. The active tab, address bar and container take on the colour of the site's header as you browse and change with it (GitHub dark grey, Hacker News orange), so the chrome feels like part of the page. Text and favicons flip to whatever contrasts. Use for browsers, webview shells and any chrome that frames third-party content.">
+  <title>Page colour · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/page-color.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/page-color">← Page colour preview</a>
+      
+      <a href="../../md/components/page-color.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="page-colour">Page colour</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/page-color.gif">The active tab and browser chrome follow the page’s colour</a> · Peek · README media</li></ul>
+<p class="lede">The chrome <strong>is</strong> the page's header. As you switch tabs or scroll, the <strong>active tab</strong>, the <strong>address row</strong> and the <strong>container</strong> around the page change together to the colour the site paints at its top edge. The tab then looks like it grew out of the page.</p>
+<h2 id="how-the-colour-is-found">How the colour is found</h2>
+<ol><li><strong>Ask the page.</strong> A small script in an isolated world samples the elements painted along the top 36 px. It composites their background colours and opacities, counts each resulting colour, and returns the most common one if at least five samples agree.</li><li><strong>Fall back to <code>theme-color</code>.</strong> It uses the first <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> whose <code>media</code> matches and that's at least 94% opaque.</li><li><strong>Fall back to pixels.</strong> When gradients or images make the answer uncertain (six or more uncertain samples), it snapshots a 96 × 36 strip of the rendered page and takes its <strong>dominant</strong> colour (the most common after coarse 4-bit quantisation, so a header band beats thin margins, text and logos).</li><li><strong>Stay current.</strong> A <code>MutationObserver</code> watches class, style, theme and colour-scheme attributes. Clicks, scrolls, <code>pageshow</code>, resizes and the system appearance re-sample. Updates are debounced to 55 ms, with a second pass 280 ms later for transitions.</li></ol>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>No colour, no guess.</strong> Without a confident answer the chrome stays the neutral container grey (like an empty tab), never a random tint.</li><li><strong>Text follows contrast.</strong> Black or white, whichever wins by WCAG contrast. One-colour favicons take the tab's text colour so they never disappear, and square logos become small tiles.</li><li><strong>Animate from what's shown.</strong> The change cross-fades in 0.2 s from the <em>presented</em> colour, so quick tab switches never snap.</li><li><strong>Peek's own pages</strong> (the new tab, answers) use the page's edge colour, true black in dark mode and white in light, so the chrome flows into them.</li><li><strong>Chat open</strong> turns the chrome back to grey: the panel isn't the page.</li></ul>
+<h2 id="core">Core</h2>
+<pre><code class="language-js">// Most common painted colour along the top edge; '' when unsure.
+function headerColor() {
+  const counts = new Map(); let uncertain = 0;
+  for (let x = 8; x &lt; innerWidth; x += innerWidth / 24) {
+    const stack = document.elementsFromPoint(x, 18); let rgb = [0, 0, 0], remaining = 1;
+    for (const el of stack) {
+      const s = getComputedStyle(el); if (+s.opacity === 0) continue;
+      if (s.backgroundImage !== 'none' &amp;&amp; remaining &gt; .1) { uncertain++; break; }
+      const [r, g, b, a = 1] = s.backgroundColor.match(/[\d.]+/g).map(Number), alpha = remaining * +s.opacity * a;
+      rgb = rgb.map((c, i) =&gt; c + [r, g, b][i] * alpha); remaining -= alpha; if (remaining &lt; .02) break;
+    }
+    if (remaining &gt; .07) continue;
+    const hex = '#' + rgb.map(c =&gt; Math.round(c / (1 - remaining)).toString(16).padStart(2, '0')).join('');
+    counts.set(hex, (counts.get(hex) || 0) + 1);
+  }
+  if (uncertain &gt;= 6) return '';
+  const best = [...counts].sort((a, b) =&gt; b[1] - a[1])[0];
+  return best &amp;&amp; best[1] &gt;= 5 ? best[0] : document.querySelector('meta[name=&quot;theme-color&quot;]')?.content || '';
+}
+const textOn = hex =&gt; { const [r, g, b] = hex.match(/\w\w/g).map(h =&gt; parseInt(h, 16) / 255).map(v =&gt; v &lt;= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); const L = .2126 * r + .7152 * g + .0722 * b; return (L + .05) / .05 &gt;= 1.05 / (L + .05) ? '#000' : '#fff'; };</code></pre>
+<sub>Distilled from Peek's <code>PageScripts.swift</code> (header colour observer), <code>Tab.swift</code> and <code>Colors.swift</code>.</sub>
+    </article>
+  </main>
+</body>
+</html>

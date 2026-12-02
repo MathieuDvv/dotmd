@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Model selector with a paint mode. A centred capsule hugging the current model's name that widens into a drag carousel. Picture models sit past a brush-marked gap that takes extra effort to cross, and landing on one turns the capsule to wet flowing paint, pours paint across the screen and turns the empty chat into a painter's page. Use for picking modes, models or engines where one category deserves its own world.">
+  <title>Model selector · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/model-selector.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/model-selector">← Model selector preview</a>
+      
+      <a href="../../md/components/model-selector.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="model-selector">Model selector</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-selector.gif">The model selector expands and returns to a chat model</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-paint-pour.gif">Crossing the brush floods the screen and reveals the painter’s page</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-paint-selector.jpg">Wet paint on a picture model</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-paint-page.jpg">The painter's page</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-chat-dark.jpg">At rest on a chat model</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">A capsule at the top centre shows the current model's name and nothing else. Press and drag sideways and it <strong>widens into a carousel</strong> that follows your finger. The height never changes. It snaps to the nearest name and ticks as each one passes the centre.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li>At rest: <code>Geist Medium 15</code>, capsule height <strong>38</strong>, width = text + 34, fill <code>Ink.fill</code>. While a model is still downloading, it's dimmed.</li><li>Expanded: same height, width grows to fit the carousel, and a hairline appears. Names fade at the ends through a horizontal gradient mask (clear → black at 20% → black at 80% → clear).</li><li>The chat underneath fades out as it scrolls up beneath the selector.</li></ul>
+<h2 id="the-gap">The gap</h2>
+<p>Chat models come first, then <strong>picture models on the far right</strong>, across a gap marked by a small <strong>brush</strong>.</p>
+<ul><li>On screen the gap is <code>0.55</code> of a slot wide. Under the finger it costs an extra <code>0.8</code> slot to cross (<code>barrier</code>).</li><li>Across the barrier the names hold back for the first half of the way, then catch up (<code>smoothstep</code>), so the crossing feels like pushing through.</li><li>Crossing lands with more weight: <code>.impact(.medium, intensity: 0.9)</code> instead of the <code>.selection</code> tick, and opening the carousel gives a light impact.</li></ul>
+<h2 id="paint-mode">Paint mode</h2>
+<p>When a picture model is picked:</p>
+<ol><li><strong>The capsule turns to wet paint.</strong> A 3 × 3 <code>MeshGradient</code> whose points wander slowly and whose colours glide around a palette (rose <code>#FF3D80</code>, tangerine <code>#FF8C33</code>, violet <code>#8C5CFF</code>, sky <code>#33C7FF</code>, yolk <code>#FFD140</code>). A soft-light sheen slides along it. Its outline is a <code>WetEdge</code>: three and five lobes travelling in opposite directions, so it swells like a drop holding its shape. It runs at 30 fps and pauses under reduced motion.</li><li><strong>Paint pours.</strong> A fluid-acrylic pour (Metal shader) wells up around the selector, rounded like the pill, and runs down to fill the screen with a dripping front. Then it drains from the top while fading. The pill is drawn on top, as if the paint came out from under it. It lasts about 1.3 s.</li><li><strong>The page becomes a painter's.</strong> The empty chat shows &quot;What are we <em>painting?</em>&quot; in Instrument Serif, above a painted village (Pissarro, Knokke 1894) with its sky cut away, so it stands on the page itself, with a few clouds left floating.</li><li><strong>The composer changes.</strong> The placeholder reads &quot;Describe a picture&quot;, and the send button becomes a brush.</li><li><strong>While painting</strong>, the reply is a grey rounded square slowly covered in random, overlapping, textured brush strokes, with the percentage in the corner. The finished picture is then brushed in over them with broad diagonal strokes.</li></ol>
+<h2 id="rules">Rules</h2>
+<ul><li>One gesture does everything: press, drag, release. A tap without a drag does nothing surprising.</li><li>Going past either end resists (rubber-band) instead of stopping dead.</li><li>The accessibility value reads the name, plus &quot;, paints pictures&quot; for picture models.</li><li>Measure in <strong>screen space</strong> during the drag. The capsule widens mid-gesture, which would otherwise shift local coordinates under the finger.</li></ul>
+<sub>Distilled from Loocal's <code>ModelSelector.swift</code>, <code>PaintEffects.swift</code> and <code>Pour.metal</code>. Captured in the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="House rules for coding agents working on these projects. Native-first platforms, zero or pinned dependencies, renderers per platform, verify and install on real devices after each pass, visual comparison before claiming pixel accuracy, secrets never committed, compatibility kept across renames. Drop into CLAUDE.md or AGENTS.md.">
+  <title>Agent rules · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/agents/agent-rules.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/agent-rules">← Agent rules preview</a>
+      
+      <a href="../../md/agents/agent-rules.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="agent-rules">Agent rules</h1>
+<h2 id="references">References</h2>
+<ul><li><a href="../../md/writing/readme.md">Example verification and compatibility notes</a></li><li><a href="../../md/platform/swiftui-ink.md">Native renderer reference</a></li></ul>
+<p class="lede">How to work on these projects. These rules apply on top of whatever the repository's own <code>CLAUDE.md</code> / <code>AGENTS.md</code> says. When they disagree, the repository wins.</p>
+<h2 id="build">Build</h2>
+<ul><li><strong>Native first.</strong> SwiftUI/AppKit on Apple platforms, Jetpack Compose (Material 3 Expressive) on Android, WPF/WinUI 3 on Windows. Use each platform's real materials (Liquid Glass on iOS/macOS 26 with a system-material fallback, Acrylic/Mica on Windows 11). Never fake them with blur and white.</li><li><strong>Zero dependencies by default.</strong> Reach for the standard library and the platform SDK first. When a capability truly needs a package (MLX, a codec, a TTS engine), pin it by version and checksum, vendor it if it ships badly, and record its licence.</li><li><strong>Websites are static.</strong> Vanilla HTML, CSS and JS with no build step unless one is unavoidable. They should be hostable as-is on GitHub Pages or Vercel.</li><li><strong>Write once, render natively.</strong> When one description drives several platforms (a screen JSON, a component kit), fix rendering bugs in the platform's renderer, never in the shared description. A new capability goes into the shared kit and <strong>every</strong> renderer in the same change.</li><li><strong>Design follows the house system.</strong> Read <code>oled</code>, <code>type</code>, <code>motion</code> and <code>voice</code> before touching UI. Monochrome, hairlines, colour only for meaning, reduced motion respected.</li></ul>
+<h2 id="verify">Verify</h2>
+<ul><li><strong>Run it before you say it works.</strong> Build, lint and test. Then launch the real app and look at the changed screen.</li><li><strong>Install where the user uses it.</strong> After each completed pass, install the updated build locally (for example <code>scripts/build.sh --install</code> for the Mac app, and build, sign and <code>xcrun devicectl device install app</code> for the paired iPhone). Keep bundle identifiers stable so it updates in place.</li><li><strong>Report per device.</strong> If one device is unavailable or its install is blocked, finish the others and name the exact blocker.</li><li><strong>Pixel claims need pixels.</strong> Don't call a page &quot;1:1&quot; with a design unless you rendered it at the reference viewport and compared it against the reference export. Iterate until no unexplained difference remains.</li><li><strong>Test the failure paths</strong>: missing data, sync failure, offline, empty state, reduced motion, large Dynamic Type.</li></ul>
+<h2 id="safety">Safety</h2>
+<ul><li><strong>Secrets stay local.</strong> Keys go in an ignored <code>.env</code> / Keychain / Secret Service. Never commit them, never bundle a server key into a shipping client, and call out any dev-only exception in the README.</li><li><strong>Real user data never goes to AI in tests.</strong> Mock live endpoints, and use labelled sample data.</li><li><strong>No cloud or deploy changes</strong> unless explicitly asked.</li><li><strong>Keep old names working.</strong> On a rename, keep bundle IDs, service names, profile folders, file formats and release repos, so existing installs, pairings and data keep working. Explain the old name once.</li></ul>
+<h2 id="communicate">Communicate</h2>
+<ul><li>Be concise. Say what changed, how it was verified, and what wasn't.</li><li>When something is a trade-off or unverified on hardware, say so plainly (see <code>voice</code>).</li><li>Prefer doing the work over proposing a plan, unless the decision is genuinely the user's.</li></ul>
+<sub>Distilled from Peek's <code>AGENTS.md</code>, Onbun's <code>CLAUDE.md</code>, tempofolio's <code>createProjectPage.md</code> and the Soma README.</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>dot.md · Design system</title>
+  <meta name="description" content="My design system and app components, in Markdown.">
+  <meta name="theme-color" content="#000000">
+  <script src="assets/theme.js" data-app></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-view="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="dot.md home"><i aria-hidden="true"></i>dot.md</a>
+    <nav aria-label="Sections">
+      <a href="#/library" data-nav="library">Library</a>
+      <a href="#/icons" data-nav="icons">Icons</a>
+      <button type="button" class="icon-btn search-trigger" data-open-search aria-label="Open search" aria-keyshortcuts="Meta+K Control+K" title="Search (⌘K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p class="page-error" role="alert" hidden></p>
+    <section class="home" data-view="home" aria-label="dot.md">
+      <button type="button" class="icon-btn theme-refresh" data-refresh-theme aria-label="Refresh with a different theme" title="Refresh with a different theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M20 10a8 8 0 1 0 .1 4"/></svg>
+      </button>
+      <button type="button" class="icon-btn search-trigger home-search" data-open-search aria-label="Open search" aria-keyshortcuts="Meta+K Control+K" title="Search (⌘K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/></svg>
+      </button>
+      <div class="home-main">
+        <button class="globe" aria-label="Pause globe rotation"><canvas aria-hidden="true"></canvas></button>
+        <nav class="home-links" aria-label="Sections">
+          <a class="btn primary" href="#/library">Browse library</a>
+          <a class="btn icon-pill" href="#/icons">
+            <span class="icon-pill-samples" aria-hidden="true">
+              <img src="icons/peek/globe.svg" alt="" width="15" height="15">
+              <img src="icons/loocal/bot.svg" alt="" width="15" height="15">
+              <img src="icons/peek/sparkles.svg" alt="" width="15" height="15">
+              <img src="icons/onbun/ghost.svg" alt="" width="15" height="15">
+              <img src="icons/peek/ticket.svg" alt="" width="15" height="15">
+              <img src="icons/loocal/routines.svg" alt="" width="15" height="15">
+              <img src="icons/peek/split.svg" alt="" width="15" height="15">
+            </span>
+            Icons
+          </a>
+        </nav>
+      </div>
+      <button class="btn home-copy" data-copy-prompt="house-style">Copy system prompt</button>
+    </section>
+
+    <section class="library collection" data-view="library" hidden>
+      <div class="collection-head">
+        <h1>Library</h1>
+        <div class="tools">
+          <input class="search" type="search" placeholder="Search guides" aria-label="Search guides" autocomplete="off">
+          <span class="select-control">
+            <select aria-label="Filter guides"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="grid"></div>
+      <p class="empty" role="status" hidden></p>
+    </section>
+
+    <article class="component" data-view="component" hidden>
+      <div class="component-head">
+        <h1><a class="guide-link" rel="help"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></h1>
+        <button class="btn primary" data-copy-prompt aria-label="Copy prompt"><span class="copy-label">Copy prompt</span></button>
+      </div>
+      <div class="preview" aria-label="Preview" hidden>
+        <div class="preview-media"></div>
+        <p class="sr-only preview-status" role="status"></p>
+      </div>
+      <div class="preview-controls" role="group" aria-label="Preview controls" hidden>
+        <button class="icon-btn" data-step="-1" aria-label="Previous preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="icon-btn" data-step="1" aria-label="Next preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </article>
+
+    <section class="icons collection" data-view="icons" hidden>
+      <div class="collection-head">
+        <h1>Icons</h1>
+        <div class="tools">
+          <input class="search" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off">
+          <details class="icon-options">
+            <summary aria-label="Icon settings" title="Icon settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+            </summary>
+            <div class="options-panel">
+              <label class="range-setting">
+                <span>Size</span><output for="icon-size">28</output>
+                <input id="icon-size" type="range" min="16" max="56" value="28" data-ctl="size" aria-label="Size">
+              </label>
+              <label class="range-setting">
+                <span>Stroke</span><output for="icon-stroke">1.5</output>
+                <input id="icon-stroke" type="range" min="1" max="2.6" step=".1" value="1.5" data-ctl="stroke" aria-label="Stroke">
+              </label>
+              <label class="paper-setting">
+                <input type="checkbox" data-paper>
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                Paper background
+              </label>
+              <a href="dist/dotmd-icons.zip" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>
+                Download all assets
+              </a>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="sets"></div>
+    </section>
+  </main>
+
+  <dialog class="command" aria-label="Search dot.md">
+    <div class="command-head">
+      <img class="command-icon" src="icons/peek/globe.svg" alt="" width="18" height="18">
+      <input type="search" role="combobox" aria-label="Search guides and icons" placeholder="Search guides, icons and commands…" aria-autocomplete="list" aria-controls="command-results" aria-describedby="command-hint" aria-expanded="true" autocomplete="off" autofocus>
+      <button type="button" class="command-run" aria-label="Run selected result" title="Run selected result">
+        <img src="icons/peek/arrowUp.svg" alt="" width="15" height="15">
+      </button>
+    </div>
+    <ul class="command-results" id="command-results" role="listbox" aria-label="Search results"></ul>
+    <p class="command-status" role="status" hidden></p>
+    <p class="command-hint" id="command-hint">
+      <span><kbd>↑↓</kbd> Select</span>
+      <span><kbd>↵</kbd> Run</span>
+      <span><kbd>esc</kbd> <span class="command-escape">Close</span></span>
+    </p>
+  </dialog>
+
+  <p class="sr-only" id="copy-status" role="status"></p>
+  <script src="assets/md.js" defer></script>
+  <script src="assets/dot.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ordered dithering and halftone. Draw spheres, icons, hero art and backgrounds as dots on a 4×4 Bayer grid, so tone comes from how many dots are on rather than blur or alpha, with an optional chrome gradient fill. Use for hero art, empty states, app icons, loaders and anywhere a gradient would otherwise be used.">
+  <title>Dither · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/dither.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/dither">← Dither preview</a>
+      
+      <a href="../../md/components/dither.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="dither">Dither</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/new-tab.gif">Peek's new tab globe</a> · Peek · README media</li><li><a href="../../previews/img/peek-mobile-newtab.jpg">The same globe on the phone</a> · Peek Mobile · iOS Simulator</li></ul>
+<p class="lede">Tone is carried by <strong>how many dots are on</strong>, never by blur or alpha. Every piece of art is a brightness function <code>tone(x, y) → 0…1</code>, sampled on a coarse grid. A cell is drawn as a dot when its tone beats the Bayer threshold for that position (ordered dither). In halftone mode the dot's area follows the tone instead.</p>
+<h2 id="two-modes">Two modes</h2>
+<div class="table"><table><thead><tr><th>Mode</th><th>Cell is drawn when</th><th>Dot size</th><th>Feels like</th></tr></thead><tbody><tr><td><strong>Ordered dither</strong></td><td><code>tone &gt; bayer[(row &amp; 3) * 4 + (col &amp; 3)]</code></td><td>fixed: <code>cell − max(0.6, cell × 0.18)</code></td><td>screen, LED, Game Boy</td></tr><tr><td><strong>Halftone</strong></td><td><code>tone &gt; 0.02</code></td><td>diameter <code>cell × 1.05 × √tone</code></td><td>print, newspaper, pass cards</td></tr></tbody></table></div>
+<p>Dots can be round or square (<code>data-shape=&quot;square&quot;</code>). The fill is solid white, or a <strong>chrome</strong> gradient for the liquid-metal look:</p>
+<pre><code class="language-js">const CHROME = ['#fff', '#9a9da3', '#f4f5f7', '#55585e', '#d6d8dc'];  // at stops 0, .3, .5, .72, 1</code></pre>
+<h2 id="core">Core</h2>
+<pre><code class="language-js">const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v =&gt; (v + .5) / 16);
+const threshold = (col, row) =&gt; BAYER[(row &amp; 3) * 4 + (col &amp; 3)];
+
+/** Draw `tone(nx, ny)` (nx, ny in −1…1) as ordered-dither dots into a square canvas. */
+function dither(ctx, size, cells, tone, { round = true, fill = '#fff' } = {}) {
+  const cell = size / cells, r = (cell - Math.max(.6, cell * .18)) / 2;
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = fill; ctx.beginPath();
+  for (let j = 0; j &lt; cells; j++) for (let i = 0; i &lt; cells; i++) {
+    const v = tone((i + .5) / cells * 2 - 1, (j + .5) / cells * 2 - 1);
+    if (v &lt;= threshold(i, j)) continue;
+    const x = (i + .5) * cell, y = (j + .5) * cell;
+    if (round) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); } else ctx.rect(x - r, y - r, r * 2, r * 2);
+  }
+  ctx.fill();   // one path, one fill: thousands of dots stay cheap
+}
+
+/** A lit sphere with latitude/longitude lines, fading toward the bottom. `phase` turns it. */
+function sphere(nx, ny, phase = 0) {
+  const r2 = nx * nx + ny * ny; if (r2 &gt; 1) return 0;
+  const z = Math.sqrt(1 - r2), ca = Math.cos(phase), sa = Math.sin(phase);
+  const lon = Math.atan2(nx * ca - z * sa, nx * sa + z * ca), lat = Math.asin(ny), step = Math.PI / 7;
+  const off = a =&gt; Math.abs(((a / step % 1 + 1.5) % 1) - .5);
+  const grid = off(lat) &lt; .11 || off(lon) &lt; .132 / Math.max(.25, Math.cos(lat));
+  const light = Math.max(0, -.45 * nx - .55 * ny + .7 * z);           // lit from the top left
+  const v = Math.max(light * .55, grid ? .95 : 0, r2 &gt; .93 ? .9 : 0); // solid rim
+  return v * (1 - (ny + 1) * .275);
+}</code></pre>
+<h3 id="animated">Animated</h3>
+<p>Turn the sphere at <strong>one revolution per 26 seconds</strong> and redraw at most every 32ms. Make the canvas a <code>&lt;button&gt;</code> that pauses and plays (<code>aria-label=&quot;Pause globe rotation&quot;</code>), and start paused under reduced motion. See <code>motion</code>.</p>
+<h3 id="chrome-fill">Chrome fill</h3>
+<pre><code class="language-js">const g = ctx.createLinearGradient(.15 * size, .1 * size, .85 * size, .9 * size);
+CHROME.forEach((c, i) =&gt; g.addColorStop([0, .3, .5, .72, 1][i], c));
+dither(ctx, size, Math.floor(size / 3), (x, y) =&gt; sphere(x * 1.04, y * 1.04, phase), { fill: g });</code></pre>
+<h3 id="swift">Swift</h3>
+<pre><code class="language-swift">enum Dither {
+    static let bayer: [CGFloat] = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map { (CGFloat($0) + 0.5) / 16 }
+    static func threshold(_ i: Int, _ j: Int) -&gt; CGFloat { bayer[(j &amp; 3) * 4 + (i &amp; 3)] }
+    static func fill(_ ctx: CGContext, cols: Int, rows: Int, cell: CGFloat, round: Bool, color: CGColor, _ tone: (Int, Int) -&gt; CGFloat) {
+        ctx.setFillColor(color); let gap = max(0.6, cell * 0.18)
+        for j in 0..&lt;rows { for i in 0..&lt;cols where tone(i, j) &gt; threshold(i, j) {
+            let r = CGRect(x: CGFloat(i) * cell + gap / 2, y: CGFloat(j) * cell + gap / 2, width: cell - gap, height: cell - gap)
+            round ? ctx.fillEllipse(in: r) : ctx.fill(r)
+        } }
+    }
+}</code></pre>
+<h2 id="uses">Uses</h2>
+<ul><li><strong>New-tab / hero</strong>: the slowly turning globe above a blinking caret.</li><li><strong>App icon</strong>: a dithered chrome object tucked into the corner of a black tile.</li><li><strong>Section art</strong>: sound waves, a planet rising from the bottom edge, a phone or PC silhouette drawn on the grid (<code>fillRect</code> shapes, then dithered).</li><li><strong>Bands</strong>: a halftone strip across a card (pass card, receipts).</li><li><strong>Loaders</strong>: a dithered ring whose threshold drifts.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>Cell size is about 3 CSS px for heroes (<code>cells = floor(size / 3)</code>), and 5–8px for chunky retro art.</li><li>Scale the canvas by <code>min(devicePixelRatio, 3)</code> so it stays sharp.</li><li>Ship a static PNG fallback (<code>&lt;img class=&quot;fallback&quot;&gt;</code>) and hide it once the canvas context exists.</li><li>Keep everything else on the page flat. Dither is the only texture.</li></ul>
+<sub>Distilled from Peek's <code>Look.Dither</code> and new-tab globe, and the halftone art on onbun.app (<code>dots.js</code>).</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Writing voice for UI copy, READMEs, docs and release notes. Plain, concrete and honest about limits, with measured numbers, real typography and no hype. Use whenever writing any user-facing text in this style, or reviewing copy.">
+  <title>Voice · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/writing/voice.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/voice">← Voice preview</a>
+      
+      <a href="../../md/writing/voice.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="voice">Voice</h1>
+<h2 id="references">References</h2>
+<ul><li><a href="../../README.md">dot.md README</a> · Product, installation, and usage copy in this style.</li><li><a href="../../previews/img/soma-onboard-1.jpg">Soma’s first-run copy</a> · Captured in the web app with sample data.</li></ul>
+<p class="lede">Write like someone who built the thing and uses it every day. Say what it does, how, and where it stops. Never say how amazing it is.</p>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Lead with what it is, concretely.</strong> &quot;A native macOS browser for keeping your place on the web.&quot; Not &quot;The future of browsing.&quot;</li><li><strong>Verbs over adjectives.</strong> &quot;Drag a tab onto the page to pair it with the current tab.&quot; Describe the action, not the feeling.</li><li><strong>Measure, then say how you measured.</strong> &quot;Measured on the same Mac, using the same measure for every app (resident memory).&quot; Give numbers with units and conditions.</li><li><strong>Be honest about limits.</strong> &quot;This is a working foundation rather than a finished App Store product.&quot; &quot;Whether it fits must be confirmed on the device.&quot; State a trade-off the moment it matters.</li><li><strong>Never invent data.</strong> A missing measurement shows <code>—</code>, and zero stays zero. Sample data is labelled as sample (&quot;Take a look first&quot; uses explicitly labelled sample data and does not call AI).</li><li><strong>Privacy in one plain sentence.</strong> &quot;Every number is counted on this Mac; nothing here leaves Peek.&quot; No lawyer voice, no vague &quot;we care about your privacy&quot;.</li><li><strong>Credit what you borrowed.</strong> Name the source and its licence inline: &quot;a native SwiftUI port of the MIT-licensed Spiral Loader&quot;.</li><li><strong>Short sentences. One idea each.</strong> If a sentence has two &quot;and&quot;s, split it.</li></ol>
+<h2 id="banned">Banned</h2>
+<p><code>seamless</code>, <code>blazing fast</code>, <code>revolutionary</code>, <code>next-gen</code>, <code>cutting-edge</code>, <code>effortless</code>, <code>powerful</code> (as a vague claim), <code>robust</code>, <code>leverage</code>, <code>unlock</code>, <code>elevate</code>, <code>supercharge</code>, <code>game-changer</code>, <code>delightful</code> (show it instead), exclamation marks in UI, emoji as bullet points.</p>
+<h2 id="ui-copy">UI copy</h2>
+<ul><li><strong>Sentence case</strong> everywhere: &quot;Save image…&quot;, &quot;Open in new tab&quot;, &quot;Continue with Google&quot;.</li><li><strong>Buttons say what happens</strong>: &quot;Download model&quot;, not &quot;OK&quot;. Use &quot;Not now&quot; for the soft decline.</li><li><strong>An ellipsis <code>…</code> means more input follows</strong> (&quot;Save image…&quot; opens a dialog).</li><li><strong>Paths</strong> use <code>›</code> in prose (&quot;Settings › Profile&quot;) and <code>→</code> in guides (&quot;Settings → General → Pairing link&quot;).</li><li><strong>Keys</strong> use <code>&lt;kbd&gt;</code>: <kbd>⌘</kbd><kbd>K</kbd>, <kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd>, <kbd>Esc</kbd>.</li><li><strong>Empty states</strong> say what to do next in one line. Errors say what happened and what the user can do. Never blame them.</li><li><strong>Placeholders</strong> are examples of real input: &quot;Ask about this page…&quot;, &quot;Search tabs, history and commands&quot;.</li><li><strong>Numbers</strong>: thin space or comma for thousands, units spaced (<code>5.8 GB</code>, <code>270 KB</code>, <code>1.1 s</code>), <code>×</code> for dimensions (<code>1024 × 1024</code>).</li><li><strong>Typography</strong>: <code>’</code> apostrophes, <code>“ ”</code> quotes, <code>—</code> em dash without spaces, <code>–</code> for ranges.</li></ul>
+<h2 id="bilingual">Bilingual</h2>
+<p>When writing for both English and French audiences, give each paragraph in English, then the French in <em>italics</em> right under it. Translate the meaning, not word for word, and keep the same tone.</p>
+<h2 id="before-after">Before → after</h2>
+<div class="table"><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td>&quot;Experience blazing-fast, AI-powered browsing!&quot;</td><td>&quot;Press ⌘K to search open tabs, history and commands. The same query can go to the web or to Chat.&quot;</td></tr><tr><td>&quot;Error: something went wrong.&quot;</td><td>&quot;Couldn’t reach your PC. Check that both devices are on the same network, then try again.&quot;</td></tr><tr><td>&quot;Super lightweight!&quot;</td><td>&quot;270 KB on disk. No CPU while idle: it only reacts to window, key and power events.&quot;</td></tr><tr><td>&quot;Your data is safe with us.&quot;</td><td>&quot;Text, photos and voice are processed on the phone. No account, no server, no API key.&quot;</td></tr></tbody></table></div>
+<sub>Distilled from the READMEs of Peek, Soma, Loocal, Onbun, Unified, Midna and the GitHub profile.</sub>
+    </article>
+  </main>
+</body>
+</html>

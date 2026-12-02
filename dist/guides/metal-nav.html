@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Metal pill navigation. A centred capsule of icon-and-label tabs where the chosen tab sits on a dark face ringed in flowing liquid metal, which glides to the new tab and surges as it lands. Used for settings sections and the tabs, private, history and downloads switcher. Use for section navigation inside menus, sheets and settings.">
+  <title>Metal pill nav · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/metal-nav.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/metal-nav">← Metal pill nav preview</a>
+      
+      <a href="../../md/components/metal-nav.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="metal-pill-nav">Metal pill nav</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/profile.png">The native Settings navigation with Profile selected</a> · Peek · README media</li><li><a href="../../previews/img/peek-mobile-tabs.jpg">Peek Mobile’s tab, private, history and downloads switcher</a> · Peek Mobile · iOS Simulator</li></ul>
+<p class="lede">Section navigation for menus and settings. It's a <strong>capsule of tabs</strong>, each with an icon and a short label. The chosen tab sits on the send button's material: a <strong>dark face inside a ring of liquid metal</strong> (see <code>liquid-metal</code>). Changing tab is the show: the metal pill <strong>glides</strong> across, the metal <strong>runs fast</strong> while it moves, and it <strong>surges</strong> as it lands before settling back to its slow flow.</p>
+<h2 id="anatomy-mac-settings">Anatomy (Mac settings)</h2>
+<ul><li>Capsule <strong>40 pt</strong> tall, 4 pt inset, continuous corners, a 0.5 pt hairline border, centred at the top of the page.</li><li>Tabs: icon (Peek's own set) and label. White on the metal pill, quiet grey otherwise. Profile (ticket), General (hex gear), Browsing (tab), Privacy (shield), AI (sparkles), Sync (phone).</li><li>Selection: radius = (40 − 8) / 2, a <code>#202020 → #000</code> face, a 1.75 pt rim, rim speed 0.5 at rest.</li><li>Below it, <strong>mono uppercase section labels</strong> (a small brutalist touch) head each group of settings.</li></ul>
+<h2 id="anatomy-mobile-tabs-screen">Anatomy (mobile tabs screen)</h2>
+<ul><li>A black capsule at the top left: <strong>Tabs</strong> (folder icon and label) on the metal pill, then icon-only Private (glasses), History (clock) and Downloads.</li><li>A separate round metal button on the right for Settings.</li><li>Below: the open tabs as cards with metal rims and mono uppercase hosts, a &quot;+ New tab&quot; capsule and a round metal ⌄ to close.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<ul><li>Click or tap to move. The pill animates its frame on the default spring, and the rim's <code>speed</code> goes to ~2.4 during the move and eases back to 0.5 after landing.</li><li>Arrow keys move between tabs (<code>role=&quot;tablist&quot;</code>).</li><li>Reduced motion: the pill jumps and the metal stays still.</li></ul>
+<sub>Distilled from Peek's <code>SettingsNav.swift</code> and Peek Mobile's <code>TabsScreen.swift</code>. Captured in the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

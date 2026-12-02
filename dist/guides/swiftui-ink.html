@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="SwiftUI starter kit for this style. An adaptive monochrome Ink palette, Geist + Instrument Serif type helpers, InkButtonStyle, PressStyle, the Liquid Glass with fallback pattern, and rules for native-first iOS/macOS apps. Use when starting or restyling any SwiftUI or AppKit app.">
+  <title>SwiftUI · Ink · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/platform/swiftui-ink.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/swiftui-ink">← SwiftUI · Ink preview</a>
+      
+      <a href="../../md/platform/swiftui-ink.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="swiftui-ink">SwiftUI · Ink</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-settings-dark.jpg">Ink palette, dark</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-errand-light.jpg">Ink palette, light</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">Native first. Use system components and materials, then restyle them with a tiny monochrome palette. Add zero third-party packages unless a capability truly needs one (MLX, a codec), and vendor those pinned.</p>
+<h2 id="palette">Palette</h2>
+<pre><code class="language-swift">import SwiftUI
+import UIKit
+
+/// Monochrome palette. Every colour adapts between light (ink on paper) and dark (paper on ink).
+enum Ink {
+    static let paper     = adaptive(light: 0xFFFFFF, dark: 0x0A0A0A)  // use 0x000000 for true-OLED screens
+    static let primary   = adaptive(light: 0x111111, dark: 0xF4F4F4)
+    static let secondary = adaptive(light: 0x6B6B6B, dark: 0x9A9A9A)
+    static let tertiary  = adaptive(light: 0x9A9A9A, dark: 0x6B6B6B)
+    static let fill      = adaptive(light: 0xF2F2F2, dark: 0x1C1C1C)  // bubbles, selected pill, cards
+    static let hairline  = adaptive(light: 0xE8E8E8, dark: 0x262626)
+
+    private static func adaptive(light: UInt32, dark: UInt32) -&gt; Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+    }
+}
+
+private extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(red: CGFloat((hex &gt;&gt; 16) &amp; 0xFF) / 255, green: CGFloat((hex &gt;&gt; 8) &amp; 0xFF) / 255, blue: CGFloat(hex &amp; 0xFF) / 255, alpha: 1)
+    }
+}</code></pre>
+<h2 id="type">Type</h2>
+<pre><code class="language-swift">extension Font {
+    /// Geist, the interface face (bundled variable font, SIL OFL).
+    static func geist(_ size: CGFloat, _ weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -&gt; Font {
+        let name = switch weight {
+        case .light, .thin, .ultraLight: &quot;Geist-Light&quot;
+        case .medium: &quot;Geist-Medium&quot;
+        case .semibold: &quot;Geist-SemiBold&quot;
+        case .bold, .heavy, .black: &quot;Geist-Bold&quot;
+        default: &quot;Geist-Regular&quot;
+        }
+        return .custom(name, size: size, relativeTo: style)   // keeps Dynamic Type
+    }
+    /// Instrument Serif, for display moments only.
+    static func serif(_ size: CGFloat, italic: Bool = false, relativeTo style: Font.TextStyle = .largeTitle) -&gt; Font {
+        .custom(italic ? &quot;InstrumentSerif-Italic&quot; : &quot;InstrumentSerif-Regular&quot;, size: size, relativeTo: style)
+    }
+    /// Uppercase mono label: pair with `.tracking(size * 0.08)` and `.textCase(.uppercase)`.
+    static func label(_ size: CGFloat = 10.5) -&gt; Font { .system(size: size, weight: .medium, design: .monospaced) }
+}</code></pre>
+<h2 id="buttons">Buttons</h2>
+<pre><code class="language-swift">/// Primary button: ink capsule with paper text.
+struct InkButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -&gt; some View {
+        configuration.label
+            .font(.geist(15, .medium)).foregroundStyle(Ink.paper)
+            .padding(.horizontal, 20).frame(minHeight: 50).frame(maxWidth: .infinity)
+            .background(Ink.primary, in: .capsule)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1).opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
+    }
+}
+
+/// Gentle press for everything else: a small squeeze and dim, released with a spring.
+struct PressStyle: ButtonStyle {
+    var scale: CGFloat = 0.96
+    func makeBody(configuration: Configuration) -&gt; some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1).opacity(configuration.isPressed ? 0.8 : 1)
+            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
+    }
+}</code></pre>
+<h2 id="liquid-glass-with-a-fallback">Liquid Glass with a fallback</h2>
+<pre><code class="language-swift">extension View {
+    /// Real Liquid Glass on iOS/macOS 26, a system material before that. Never fake glass with blur + white.
+    @ViewBuilder func glassCapsule() -&gt; some View {
+        if #available(iOS 26, macOS 26, *) { self.glassEffect(.regular.interactive(), in: .capsule) }
+        else { self.background(.ultraThinMaterial, in: .capsule).overlay(Capsule().strokeBorder(Ink.hairline)) }
+    }
+}</code></pre>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Appearance setting</strong>: System / Light / Dark, applied with <code>.preferredColorScheme</code>.</li><li><strong>Section labels</strong>: Geist 13 medium in <code>Ink.secondary</code>, sentence case, leading aligned.</li><li><strong>Corners are continuous</strong> (<code>RoundedRectangle(cornerRadius:, style: .continuous)</code>).</li><li><strong>Shadows only in light mode</strong> and only for floating things: <code>.shadow(color: .black.opacity(0.05–0.14), radius: 10–14, y: 4–5)</code>. In dark mode use a hairline instead.</li><li><strong>Tap to dismiss the keyboard</strong> with a <em>simultaneous</em> gesture, so buttons, links, scrolling and text selection keep working. Never put it over a text field.</li><li><strong>Reduced motion</strong>: check <code>@Environment(\.accessibilityReduceMotion)</code> and swap springs for no animation.</li><li><strong>Widgets and extensions read shared state</strong> through an App Group. They never call the network on their own.</li><li><strong>Haptics are light</strong> (<code>.sensoryFeedback(.selection, …)</code>) and only for real state changes.</li><li><strong>Demo data</strong>: a <code>-uiDemo</code> launch argument loads sample content (never saved), for screenshots and review.</li><li><strong>AppKit apps</strong>: build with <code>swift build</code> + a <code>scripts/build.sh --install</code> that signs with the first Apple Development identity, so permissions survive rebuilds.</li></ul>
+<sub>Distilled from Loocal's <code>Theme.swift</code>, Soma, Peek and Unified.</sub>
+    </article>
+  </main>
+</body>
+</html>

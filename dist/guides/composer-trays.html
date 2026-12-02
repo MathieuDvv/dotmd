@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Composer trays. The + button unrolls into a capsule tray of attachment icons (Photos, Camera, Files, Connectors) that pages to a row of connectors (Search, Maps, Calendar, Reminders, Clipboard, Web, Integrations). Picking one drops its island into the prompt at the cursor. Attachments float above the prompt as tilted paper and prints. Use for AI composers and any input with attachable sources.">
+  <title>Composer trays · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/composer-trays.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/composer-trays">← Composer trays preview</a>
+      
+      <a href="../../md/components/composer-trays.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="composer-trays">Composer trays</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-trays.gif">Open Attach, pick the Maps connector, then hold Send to reveal the persona choices</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-attach-tray.jpg">Photos, Camera, Files and Connectors</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-connectors-tray.jpg">The connector picker</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-persona-capsule.jpg">The persona capsule unrolls from Send</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-new-chat.jpg">The composer at rest before opening a tray</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">The composer is one capsule: <strong>+</strong> on the left, the prompt, a voice button, and Send. Every extra lives in a tray that grows out of a button and folds back into it.</p>
+<h2 id="the-tray">The + tray</h2>
+<ul><li><strong>Tap +</strong>: the button becomes × and a black capsule unrolls <strong>rightward</strong> over the prompt, holding the first page: <strong>Photos · Camera · Files · Connectors</strong>.</li><li><strong>Connectors</strong> pages the tray in place to: ‹ back, Search, Maps, Calendar, Reminders, Clipboard, Web, and the <strong>Integrations</strong> tile (a 2 × 2 grid of app colours).</li><li><strong>Tap an icon</strong>, or <strong>press, slide and release</strong> like the persona capsule (an ink circle glides under the icon you're on).</li><li>Picking a connector closes the tray and drops its <strong>island</strong> into the prompt at the cursor (see <code>tool-capsules</code>). Send turns white because there's something to send.</li><li>The persona capsule unrolls from the other side (see <code>personas</code>). Both trays share one motion: unroll on <code>--morph</code>, icons fade in after a short delay, and fold back on close.</li></ul>
+<h2 id="attachments">Attachments</h2>
+<ul><li>They float <strong>above</strong> the prompt, slightly askew. A photo is a small print with a white border. A document is a sheet of paper with a folded corner, a few lines of &quot;text&quot; and its type along the bottom.</li><li>Each has a small remove badge.</li><li>Its island in the text points at it, so you can say where it matters.</li><li>Files are trimmed to fit the context (text, Markdown, code, CSV, JSON, PDF, up to 4,000 characters).</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>No sheet or menu. Everything opens in the composer's own row and closes back into its button.</li><li>Icons are line icons at full ink on the black tray. Colour appears only in the Integrations tile and in the islands.</li><li>In paint mode the + dims, because the picture model takes words only.</li></ul>
+<sub>Distilled from Loocal's <code>AttachMenu.swift</code> and <code>ChatView</code>. Captured in the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

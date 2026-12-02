@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Midna desktop layer for Windows 11. A transparent menu bar on every display (Midna or Rupee mark, bold app name, the app's own menus, tray, search, a Rupee gem with a travelling sheen), a floating Acrylic dock with groups, window previews and a downloads stack, and glass widgets (clock, calendar, system, network, focus, storage, battery) in wide and compact sizes. Use for desktop shells, launchers and widget systems.">
+  <title>Midna desktop · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/midna-desktop.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/midna-desktop">← Midna desktop preview</a>
+      
+      <a href="../../md/components/midna-desktop.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="midna-desktop">Midna desktop</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/midna/clock.png">Clock · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/clock-compact.png">Clock · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/calendar.png">Calendar · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/calendar-compact.png">Calendar · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/system.png">System · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/system-compact.png">System · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/network.png">Network · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/network-compact.png">Network · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/focus.png">Focus · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/focus-compact.png">Focus · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/storage.png">Storage · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/storage-compact.png">Storage · compact</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/battery.png">Battery · wide</a> · Midna · app widget preview</li><li><a href="../../previews/img/midna/battery-compact.png">Battery · compact</a> · Midna · app widget preview</li></ul>
+<p class="lede">Midna is a macOS-flavoured desktop layer on Windows 11, built in WPF and WinUI 3, with Fluent glyphs and Acrylic. It has three surfaces: the <strong>menu bar</strong>, the <strong>dock</strong> and <strong>widgets</strong>.</p>
+<h2 id="menu-bar">Menu bar</h2>
+<ul><li><strong>Transparent</strong>, on every display, with white text and a soft text shadow so it reads over any wallpaper (a contrast check flips it dark on bright walls). A compact height is an option.</li><li><strong>Left</strong>: the menu mark (choose Windows, <strong>Midna</strong>, <strong>Rupee</strong>, Power or Apple), then the <strong>bold application name</strong> (the counterpart of the app menu on macOS), then the foreground app's own menus where Windows exposes them.</li><li><strong>Right</strong>: hidden-tray viewport, a › overflow chevron (Ctrl-drag to rearrange, and the tray collapses again when idle), the tray icons, battery (percentage and glyph), Search (⌘-style magnifier), the <strong>Rupee gem</strong>, and the clock / Control Center.</li><li><strong>Rupee gem</strong>: the hexagonal Rupee glyph in white with a <strong>sheen gradient</strong> that travels across it, and a small pulse while the agent works. Dots under it show running errands.</li><li><strong>Pills</strong>: hovering an item shows a pill behind it. The pill stays hit-testable even when visually transparent, and its alpha fades in and out without losing its hue.</li><li>Hides on a fullscreen display and returns on exit. It uses GlazeWM gaps when present and AppBars otherwise.</li></ul>
+<h2 id="dock">Dock</h2>
+<ul><li>A floating <strong>Acrylic</strong> plate 66 dip tall, tinted toward the system accent (<code>GlassTint</code>), at the bottom centre of the primary display, with optional auto-hide.</li><li>Pins and <strong>groups</strong> (a frosted squircle showing up to four member icons), running indicators, <strong>window previews</strong> on hover (← → Enter), the <strong>Downloads</strong> stack (24 most recent), and the <strong>Recycle Bin</strong>. The bin artwork is drawn as vectors, frosted glass with ribs and a rim, with a &quot;full&quot; state that shows paper.</li><li>Apps without artwork get a <strong>tile</strong>: a coloured squircle (radius 22.5% of size) with a light-to-dark gradient and a white Fluent glyph.</li></ul>
+<h2 id="widgets">Widgets</h2>
+<p>Glass cards in two sizes, <strong>wide</strong> (~260 × 108) and <strong>compact</strong> (~80 × 80): Clock (analog), Calendar, System (CPU % with a live chart on a grid), Network, Focus timer, Storage and Battery. Each has a big tabular number, a small label in the widget's accent and a chart drawn on a faint grid. Frames are optional (baroque, beaded gallery). They can live on the dock or on the desktop, and up to two can show on Midna's lock screen.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>Follow the system: dark or light, the accent colour, high contrast (every brush falls back to system colours).</li><li>Use real materials (Acrylic, Mica) and never fake them with blur.</li><li>Keyboard first: Win + Space for search, Win for the Midna menu, Space for Quick Look.</li></ul>
+<sub>Distilled from Midna's <code>MenuBar.cs</code>, <code>Dock.cs</code>, <code>Icons.cs</code>, <code>BrandGlyphs.cs</code>, <code>Theme.cs</code> and the widget catalog. Widget images are Midna's own <code>Assets/WidgetPreviews</code>.</sub>
+    </article>
+  </main>
+</body>
+</html>

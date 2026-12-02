@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="The notch. All of a mobile browser's chrome in one black shape glued to the bottom edge, like the camera notch turned upside down, with rounded top corners and feet that flare into the screen edge. Three states (reading pill, address, options) driven by gestures. Use for the bottom chrome of a mobile app that should disappear while you read.">
+  <title>Notch · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/notch.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/notch">← Notch preview</a>
+      
+      <a href="../../md/components/notch.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="notch">Notch</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/notch-1-reading.jpg">1 · Reading: just the host</a> · Peek Mobile · iOS Simulator</li><li><a href="../../previews/img/notch-2-address.jpg">2 · Address and tab count</a> · Peek Mobile · iOS Simulator</li><li><a href="../../previews/img/notch-3-options.jpg">3 · Swiped up: options</a> · Peek Mobile · iOS Simulator</li></ul>
+<p class="lede">All the chrome lives in one black shape that grows out of the bottom edge of the screen. It works like the camera notch turned upside down: the top corners are rounded and the two feet flare out into the edge, so the edge seems to lift into it. You don't get a toolbar or a tab bar, just the notch.</p>
+<h2 id="three-states">Three states</h2>
+<div class="table"><table><thead><tr><th>State</th><th>When</th><th>Shows</th><th>Size</th></tr></thead><tbody><tr><td><strong>1 · Reading</strong></td><td>scrolling down a page</td><td>the host only (<code>en.wikipedia.org</code>) in a small pill</td><td>width ≤ 150, pill height 18, corner 12, flare height 10</td></tr><tr><td><strong>2 · Address</strong></td><td>at rest, scrolling up, or tapping the pill</td><td>host in bold + page title in grey, and the tab count on a liquid-metal ring</td><td>row 48 + home-indicator clearance, corner 18, flare 22 × 16</td></tr><tr><td><strong>3 · Options</strong></td><td>swipe up on the notch</td><td>a row of 48 pt controls above the address (back, forward, reload, copy link, files), on soft <code>#1c1c1c</code> pills</td><td>address + 48</td></tr></tbody></table></div>
+<p>Between states, the shape morphs on one spring (<code>Motion.notch</code>). The content goes in and out with a blur-fade, and the options row rises in with a blur. Haptic: <code>.selection</code> when options open.</p>
+<h2 id="gestures">Gestures</h2>
+<div class="table"><table><thead><tr><th>Gesture</th><th>Does</th></tr></thead><tbody><tr><td>Tap</td><td>edit the address (it becomes the command bar, sharing the shape through <code>matchedGeometryEffect</code>)</td></tr><tr><td>Hold</td><td>Ask (AI about this page)</td></tr><tr><td>Swipe sideways</td><td>switch tabs: the page slides off the way you swiped and the next one comes in from the other side</td></tr><tr><td>Swipe up</td><td>options</td></tr><tr><td>Swipe down</td><td>put the options away, then shrink to the reading pill</td></tr></tbody></table></div>
+<ul><li>Touches register over the controls only, never in the home-indicator strip below them. The system home gesture still owns the edge.</li><li>Page loading shows as a hairline of light along the notch's top edge.</li></ul>
+<h2 id="geometry">Geometry</h2>
+<p>The feet stand clear of the display's corner curve: the side inset is <code>displayCorner × 0.6</code> in the address state and <code>× 1.15</code> otherwise. Maximum width is 360 with a URL and 320 without. Every corner is a smooth cubic (k = 0.55, soft = 0.62), so the turns look like a squircle rather than a circle.</p>
+<pre><code class="language-swift">struct NotchShape: Shape {
+    var corner: CGFloat, flareWidth: CGFloat, flareHeight: CGFloat
+    var animatableData: AnimatablePair&lt;CGFloat, CGFloat&gt; {
+        get { AnimatablePair(corner, flareHeight) } set { corner = newValue.first; flareHeight = newValue.second }
+    }
+    func path(in rect: CGRect) -&gt; Path {
+        let w = rect.width, h = rect.height
+        let fw = min(flareWidth, w / 4), fh = min(flareHeight, h / 2)
+        let r = max(0, min(corner, (w - 2 * fw) / 2, h - fh))
+        let k: CGFloat = 0.55, soft: CGFloat = 0.62
+        var p = Path()
+        p.move(to: CGPoint(x: 0, y: h))
+        p.addCurve(to: CGPoint(x: fw, y: h - fh), control1: CGPoint(x: fw * soft, y: h), control2: CGPoint(x: fw, y: h - fh * (1 - soft)))
+        p.addLine(to: CGPoint(x: fw, y: r))
+        p.addCurve(to: CGPoint(x: fw + r, y: 0), control1: CGPoint(x: fw, y: r * (1 - k)), control2: CGPoint(x: fw + r * (1 - k), y: 0))
+        p.addLine(to: CGPoint(x: w - fw - r, y: 0))
+        p.addCurve(to: CGPoint(x: w - fw, y: r), control1: CGPoint(x: w - fw - r * (1 - k), y: 0), control2: CGPoint(x: w - fw, y: r * (1 - k)))
+        p.addLine(to: CGPoint(x: w - fw, y: h - fh))
+        p.addCurve(to: CGPoint(x: w, y: h), control1: CGPoint(x: w - fw, y: h - fh * (1 - soft)), control2: CGPoint(x: w - fw * soft, y: h))
+        p.closeSubpath()
+        return p
+    }
+}</code></pre>
+<p>The same path for the web:</p>
+<pre><code class="language-js">function notchPath(w, h, corner = 18, fw = 22, fh = 16) {
+  fw = Math.min(fw, w / 4); fh = Math.min(fh, h / 2);
+  const r = Math.max(0, Math.min(corner, (w - 2 * fw) / 2, h - fh)), k = .55, s = .62;
+  return `M0 ${h}C${fw*s} ${h} ${fw} ${h-fh*(1-s)} ${fw} ${h-fh}L${fw} ${r}C${fw} ${r*(1-k)} ${fw+r*(1-k)} 0 ${fw+r} 0`
+       + `L${w-fw-r} 0C${w-fw-r*(1-k)} 0 ${w-fw} ${r*(1-k)} ${w-fw} ${r}L${w-fw} ${h-fh}`
+       + `C${w-fw} ${h-fh*(1-s)} ${w-fw*s} ${h} ${w} ${h}Z`;
+}</code></pre>
+<h2 id="rules">Rules</h2>
+<ul><li>Pure <code>#000</code>, on light and dark pages alike. It's a hole in the screen, not a surface.</li><li>Text: host <code>600</code> white, title <code>--secondary</code>, ellipsis-truncated. The tab count sits in a 2 pt liquid-metal ring (see <code>liquid-metal</code>).</li><li>Option buttons are 48 pt <code>#1c1c1c</code> capsules, and a disabled one dims its icon instead of hiding.</li><li>The reading pill shows the host only, at <code>13 pt / 500</code>. No icons.</li></ul>
+<sub>Distilled from Peek Mobile's <code>Notch.swift</code>. Captured in the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

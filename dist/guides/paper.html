@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Paper mode, the light counterpart to OLED. Ink on warm paper, 1.5px ink borders, hard offset shadows, faint grain, one warm accent. Use for light themes, landing pages and playful or editorial surfaces in this style.">
+  <title>Paper · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/design/paper.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/paper">← Paper preview</a>
+      
+      <a href="../../md/design/paper.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="paper">Paper</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-errand-light.jpg">Loocal light: ink on paper</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">The light side of the system: ink on paper. It's warm off-white instead of clinical white, borders drawn with the same ink as the text, and hard offset shadows that look printed rather than lit. The dark island stays dark on paper.</p>
+<h2 id="two-flavours">Two flavours</h2>
+<div class="table"><table><thead><tr><th>Flavour</th><th>Use for</th><th>Background</th><th>Ink</th></tr></thead><tbody><tr><td><strong>Clean</strong></td><td>apps (health, chat, tools)</td><td><code>#ffffff</code></td><td><code>#111111</code> / <code>#191919</code></td></tr><tr><td><strong>Warm</strong></td><td>sites, portfolios, editorial</td><td><code>#f6f1e5</code> or <code>#e7dfcf</code></td><td><code>#25251f</code> / <code>#191816</code></td></tr></tbody></table></div>
+<h2 id="tokens-warm">Tokens (warm)</h2>
+<pre><code class="language-css">:root {
+  color-scheme: light;
+  --bg:        #f6f1e5;
+  --paper:     #fffaf0;   /* raised sheets, glyph tiles */
+  --text:      #25251f;   /* ink: text, borders, hard shadows */
+  --secondary: #656353;
+  --tertiary:  #777463;
+  --line:      #25251f33;
+  --line-2:    #25251f66;
+  --row:       #eee7d6;
+  --control:   #e9e1cd;
+  --control-2: #ddd3bb;
+  --logo:      #efc34b;   /* the one warm highlight: selection, hero blocks */
+  --accent:    #de6c50;   /* focus, current item */
+  --link:      #954029;
+}</code></pre>
+<h2 id="tokens-clean">Tokens (clean)</h2>
+<pre><code class="language-css">:root {
+  color-scheme: light;
+  --bg: #ffffff; --text: #191919; --secondary: #696969; --tertiary: #9a9a9a;
+  --fill: #f2f2f2; --line: #ececec; --line-2: #e3e3e3;
+}
+.glass { background:#fff; border:1px solid #ececec; box-shadow:0 1px 2px #0000000a, 0 6px 20px #00000012; }</code></pre>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Ink borders.</strong> Structural lines are <code>1.5px solid var(--text)</code>. Secondary dividers are <code>1px solid var(--line)</code>.</li><li><strong>Hard shadows.</strong> A raised call-to-action gets <code>box-shadow: 4px 4px 0 var(--text)</code>. On hover it moves toward the shadow: <code>transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--text)</code>.</li><li><strong>Buttons.</strong> Outline pill with <code>1.5px solid var(--text)</code> and <code>border-radius: 30px</code>. Hover lifts it: <code>translateY(-2px)</code> plus <code>box-shadow: 0 3px 0 var(--text)</code>. Primary is filled ink with paper text.</li><li><strong>Grain.</strong> A fixed full-screen noise layer at <code>opacity: .035</code> over everything. <code>pointer-events: none</code>.</li><li><strong>Selection</strong> uses the logo colour: <code>::selection { background: var(--logo); color: var(--text) }</code>.</li><li><strong>Focus.</strong> <code>outline: 3px solid var(--accent); outline-offset: 5px</code>.</li><li><strong>Grid tables.</strong> Libraries and feature lists sit in a bordered grid: top border <code>1.5px</code> ink, cells divided by <code>1px var(--line)</code>, and hover fills with the logo colour at ~13% (<code>#efc34b22</code>).</li><li><strong>Glyph tiles.</strong> <code>44×44</code>, <code>background: var(--paper)</code>, <code>border: 1.5px solid var(--text)</code>, <code>border-radius: 12px</code>, with a black monochrome icon inside.</li><li><strong>The island stays dark.</strong> A dark pill (<code>#25251f</code> bg, <code>#fffaf0</code> text, <code>border: 1px solid #111</code>, <code>box-shadow: 0 4px 0 #25251f20</code>) is the one dark object on paper.</li></ul>
+<h2 id="grain-overlay">Grain overlay</h2>
+<pre><code class="language-css">body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.035;
+  background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.7' d='M0 0h180v180H0z'/%3E%3C/svg%3E&quot;)}</code></pre>
+<sub>Distilled from onbun.app (paper), Soma, Loocal light, and the tempofolio portfolio.</sub>
+    </article>
+  </main>
+</body>
+</html>

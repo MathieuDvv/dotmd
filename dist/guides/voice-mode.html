@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Voice mode. A full-screen conversation where a soft white hill rises from the bottom, its shape swelling with your voice and the reply, with a small face that listens and thinks. What you said shows in italic serif and the reply streams in large serif above. Two buttons only, mic and close. Use for full-duplex voice assistants.">
+  <title>Voice mode · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/voice-mode.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/voice-mode">← Voice mode preview</a>
+      
+      <a href="../../md/components/voice-mode.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="voice-mode">Voice mode</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-voice.gif">The white voice surface rises from the composer</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-voice.jpg">Voice mode with the transcript and face</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">Tap the waveform beside Send and the page becomes a conversation. It's black, with one <strong>white hill</strong> rising from the bottom edge. The hill is the voice. It swells and drifts while someone speaks and settles while Loocal thinks. Everything else is type.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li><strong>Status</strong> at the top centre, in small grey text: Listening, Thinking or Speaking, with a soft shimmer while active.</li><li><strong>Your words</strong> in <em>Instrument Serif italic</em>, grey, right-aligned.</li><li><strong>The reply</strong> in large Instrument Serif roman. It streams in word by word, and older lines fade to grey as new ones come.</li><li><strong>The hill</strong>: a white organic shape glued to the bottom edge, with a soft glow above it. While thinking, a small face (a closed-eye arc ‿) sits on its crest.</li><li><strong>Controls</strong> on the hill: a grey mic button (mute) and a black × (end), each 60 pt.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<ul><li><strong>Full duplex</strong>: it never stops listening. The mic is echo-cancelled, transcribed and voice-detected on device. Loocal ducks the moment you make a sound and stops as soon as your words are clear, keeping only what you heard.</li><li><strong>Answers early</strong>: it starts writing its reply during your pauses and commits when your turn ends (a 1.1 s pause), then speaks the opening clause while the rest is still being written.</li><li>Turns are saved into the current chat. The voice is a system voice, or the on-device Kokoro &quot;Natural&quot; voices.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>No waveform bars or orb. The hill is the only visual for sound.</li><li>Type does the talking: serif for the conversation, sans only for the status.</li><li>Two buttons, no menus. Settings live in Settings › Voice.</li></ul>
+<sub>Distilled from Loocal's <code>VoiceConversation.swift</code>. Captured in the iOS Simulator (scripted demo voice).</sub>
+    </article>
+  </main>
+</body>
+</html>

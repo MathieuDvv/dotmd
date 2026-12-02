@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="ASCII field. Turn images, scenes or simulations into monospaced character art on a canvas, with brightness mapped to a glyph ramp, a gentle column wave, masked edges and low opacity. Use for ambient backgrounds, hero art, terminal-flavoured READMEs and playful empty states.">
+  <title>ASCII field · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/ascii-field.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/ascii-field">← ASCII field preview</a>
+      
+      <a href="../../md/components/ascii-field.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="ascii-field">ASCII field</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-login.jpg">Soma's sign-in, an ASCII shark in the water</a> · Soma · web</li><li><a href="../../previews/img/soma-questions.jpg">The quiet ocean behind Questions</a> · Soma · web</li></ul>
+<p class="lede">Character art as texture. A source (an image, a 3D scene, a small simulation like an ocean with sharks) is sampled into a coarse grid. Each cell becomes a glyph from a brightness ramp, drawn in a monospace font on a canvas, and the whole field sits far behind the content.</p>
+<h2 id="ramp">Ramp</h2>
+<pre><code class="language-js">const RAMP = ' .,:;i1tfLCG08@';   // dark → bright, 15 steps
+const glyph = v =&gt; RAMP[Math.min(RAMP.length - 1, Math.max(0, Math.round(v * (RAMP.length - 1))))];</code></pre>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Behind, not on.</strong> Opacity <code>.05–.22</code>, masked so it fades out before the content area: <code>mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 83%)</code>. A quiet variant (<code>.055</code>) fades in from the bottom instead.</li><li><strong>On light backgrounds</strong> draw white on black, then <code>filter: invert(1) grayscale(1)</code> so it reads as ink.</li><li><strong>Cache the texture.</strong> Render the glyphs once to an offscreen canvas. Animate by shifting <strong>columns</strong> vertically with a sine wave (<code>amplitude ≈ 2–5px</code>, enveloped by <code>sin(x/width · π)</code> so the edges stay still) instead of re-rasterising text each frame.</li><li><strong>A light band</strong> may travel slowly across the glyphs, brightening them a little.</li><li><strong>Cap at 24 fps.</strong> Pause when hidden, and render one still frame under reduced motion.</li><li><strong>Interaction is opt-in.</strong> The field ignores pointer events (<code>pointer-events: none; aria-hidden=&quot;true&quot;</code>). If it reacts to taps, the app calls <code>field.summon(x, y)</code> from a handler on the empty background, so taps on controls never ripple it.</li><li>Labelled sample or demo data stays labelled. ASCII art doesn't replace real charts.</li></ul>
+<h2 id="image-glyphs">Image → glyphs</h2>
+<pre><code class="language-js">/** Rasterise an image into a cached glyph texture. Returns a canvas to drawImage() each frame. */
+function asciiTexture(img, width, height, { cell = 8, color = '#fff', dpr = Math.min(devicePixelRatio || 1, 2) } = {}) {
+  const cols = Math.floor(width / cell), rows = Math.floor(height / (cell * 1.2));
+  const probe = new OffscreenCanvas(cols, rows).getContext('2d', { willReadFrequently: true });
+  probe.drawImage(img, 0, 0, cols, rows);
+  const px = probe.getImageData(0, 0, cols, rows).data;
+  const out = document.createElement('canvas'); out.width = width * dpr; out.height = height * dpr;
+  const g = out.getContext('2d'); g.scale(dpr, dpr);
+  g.font = `${cell * 1.2}px ui-monospace, SFMono-Regular, Menlo, monospace`; g.textBaseline = 'top'; g.fillStyle = color;
+  for (let y = 0; y &lt; rows; y++) for (let x = 0; x &lt; cols; x++) {
+    const i = (y * cols + x) * 4, a = px[i + 3] / 255;
+    const v = a * (.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2]) / 255;
+    const ch = glyph(v); if (ch !== ' ') g.fillText(ch, x * cell, y * cell * 1.2);
+  }
+  return out;
+}
+
+/** Draw the cached texture with a gentle column wave. */
+function paintWave(ctx, tex, width, height, t, { cell = 8, amp = 2.2, dpr = 1 } = {}) {
+  ctx.clearRect(0, 0, width, height);
+  for (let x = 0; x &lt; width; x += cell) {
+    const p = x / width, w = (Math.sin(p * 6.283 * 1.6 - t * .85) + .28 * Math.sin(p * 6.283 * 3.1 + t * .5)) * amp * Math.sin(p * Math.PI);
+    ctx.drawImage(tex, x * dpr, 0, cell * dpr, tex.height, x, w, cell, height);
+  }
+}</code></pre>
+<h2 id="fields-worth-reusing">Fields worth reusing</h2>
+<ul><li><strong>Ocean</strong>: a noise heightfield rendered with <code>~-=</code> glyphs, plus a couple of slow ASCII sharks. Calling <code>summon(x, y)</code> makes one swim toward the tap.</li><li><strong>Sculptures</strong>: classical statue photos turned into glyphs, for store or gallery covers, waving gently on hover.</li><li><strong>Airship / terminal banner</strong>: a single ASCII object drifting across a terminal window, used as the README hero (SVG with <code>&lt;text&gt;</code> rows animates without JS on GitHub).</li><li><strong>Decorative rules</strong> in Markdown: <code>/\-_=+|&lt;  ─/=  ~:*-/  ────────  NAME  ────────  ~:*-/  =\-_=+|&gt;</code></li></ul>
+<sub>Distilled from Soma's ASCII ocean, onbun.app's ASCII sculptures, Blimp's airship banner and PENNA's README rules.</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,938 @@
+{
+  "generated": "2026-12-02",
+  "count": 33,
+  "categories": [
+    "agents",
+    "design",
+    "components",
+    "platform",
+    "writing"
+  ],
+  "files": [
+    {
+      "name": "house-style",
+      "title": "House style",
+      "description": "Direction for designing a complete interface in the dot.md house style. Covers hierarchy, layout, materials, type, icons, motion, writing, accessible states, and how to extend the design system with new components. Use as the design brief for new screens and apps or to unify an existing interface.",
+      "category": "agents",
+      "path": "md/agents/house-style.md",
+      "guide": "dist/guides/house-style.html",
+      "lines": 60,
+      "bytes": 8489,
+      "featured": true,
+      "previews": [
+        {
+          "src": "previews/img/soma-body.jpg",
+          "caption": "Soma",
+          "source": "Soma · web",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-paint-page.jpg",
+          "caption": "Loocal",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/peek-mobile-newtab.jpg",
+          "caption": "Peek",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-errand-crew.jpg",
+          "caption": "Loocal errands",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/onbun-island-open.jpg",
+          "caption": "Onbun",
+          "source": "onbun.app · live"
+        },
+        {
+          "src": "previews/img/midna/system.png",
+          "caption": "Midna’s System widget",
+          "source": "Midna · app widget preview"
+        }
+      ]
+    },
+    {
+      "name": "agent-rules",
+      "title": "Agent rules",
+      "description": "House rules for coding agents working on these projects. Native-first platforms, zero or pinned dependencies, renderers per platform, verify and install on real devices after each pass, visual comparison before claiming pixel accuracy, secrets never committed, compatibility kept across renames. Drop into CLAUDE.md or AGENTS.md.",
+      "category": "agents",
+      "path": "md/agents/agent-rules.md",
+      "guide": "dist/guides/agent-rules.html",
+      "lines": 45,
+      "bytes": 3721,
+      "featured": false,
+      "previews": []
+    },
+    {
+      "name": "oled",
+      "title": "OLED",
+      "description": "OLED black design system. True-black canvas, near-black surfaces stepped in tiny increments, hairline borders instead of shadows, monochrome with colour only where it carries meaning. Use when building any dark interface, app, site or widget in this style.",
+      "category": "design",
+      "path": "md/design/oled.md",
+      "guide": "dist/guides/oled.html",
+      "lines": 151,
+      "bytes": 7943,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-body.jpg",
+          "caption": "Soma, dark",
+          "source": "Soma · web",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-settings-dark.jpg",
+          "caption": "Loocal Settings",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/peek-mobile-tabs.jpg",
+          "caption": "Peek tabs",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "paper",
+      "title": "Paper",
+      "description": "Paper mode, the light counterpart to OLED. Ink on warm paper, 1.5px ink borders, hard offset shadows, faint grain, one warm accent. Use for light themes, landing pages and playful or editorial surfaces in this style.",
+      "category": "design",
+      "path": "md/design/paper.md",
+      "guide": "dist/guides/paper.html",
+      "lines": 73,
+      "bytes": 3566,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-errand-light.jpg",
+          "caption": "Loocal light: ink on paper",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "title": "Type",
+      "description": "Typography system. Geist or Inter for interface, Instrument Serif (or a heavy condensed sans) for display, uppercase tracked mono labels, tight negative tracking on headings, tabular numbers. Use when setting type for any screen, site or README visual.",
+      "category": "design",
+      "path": "md/design/type.md",
+      "guide": "dist/guides/type.html",
+      "lines": 73,
+      "bytes": 4308,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-paint-page.jpg",
+          "caption": "Instrument Serif, italic for emphasis",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-settings-dark.jpg",
+          "caption": "Geist for everything else",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "title": "Motion",
+      "description": "Motion language. One expo-out curve, short durations, pressed controls that squeeze, morphs between states, slow ambient loops capped at 24–30 fps that pause when hidden, and strict reduced-motion support. Use when animating anything in this style.",
+      "category": "design",
+      "path": "md/design/motion.md",
+      "guide": "dist/guides/motion.html",
+      "lines": 88,
+      "bytes": 4764,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/page-color.gif",
+          "caption": "Chrome following the page's colour",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "notch",
+      "title": "Notch",
+      "description": "The notch. All of a mobile browser's chrome in one black shape glued to the bottom edge, like the camera notch turned upside down, with rounded top corners and feet that flare into the screen edge. Three states (reading pill, address, options) driven by gestures. Use for the bottom chrome of a mobile app that should disappear while you read.",
+      "category": "components",
+      "path": "md/components/notch.md",
+      "guide": "dist/guides/notch.html",
+      "lines": 89,
+      "bytes": 5128,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/notch-1-reading.jpg",
+          "caption": "1 · Reading: just the host",
+          "source": "Peek Mobile · iOS Simulator"
+        },
+        {
+          "src": "previews/img/notch-2-address.jpg",
+          "caption": "2 · Address and tab count",
+          "source": "Peek Mobile · iOS Simulator"
+        },
+        {
+          "src": "previews/img/notch-3-options.jpg",
+          "caption": "3 · Swiped up: options",
+          "source": "Peek Mobile · iOS Simulator"
+        }
+      ]
+    },
+    {
+      "name": "island",
+      "title": "Island",
+      "description": "The island. A small OLED-black pill that rests in a corner or at the top edge, shows the single most important thing, and morphs into a card on hover or tap. Use for now-playing, status, quick actions, site navigation or any floating compact surface.",
+      "category": "components",
+      "path": "md/components/island.md",
+      "guide": "dist/guides/island.html",
+      "lines": 120,
+      "bytes": 8063,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/onbun-island-rest.jpg",
+          "caption": "At rest, held up by Tenaga",
+          "source": "onbun.app · live"
+        },
+        {
+          "src": "previews/img/onbun-island-open.jpg",
+          "caption": "Hovered: the player",
+          "source": "onbun.app · live"
+        }
+      ]
+    },
+    {
+      "name": "destination-bar",
+      "title": "Destination bar",
+      "description": "Destination bar. Three label-free icons sitting directly on the page background (no container, no floating capsule), the selected one on a soft pill. Loocal adds two sets of three you swipe between and drawn glyphs that animate when picked. Use as the primary navigation of a focused mobile app.",
+      "category": "components",
+      "path": "md/components/destination-bar.md",
+      "guide": "dist/guides/destination-bar.html",
+      "lines": 79,
+      "bytes": 5107,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-body.jpg",
+          "caption": "Soma: Body, Questions, Plan, on the page",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-chat-dark.jpg",
+          "caption": "Loocal: History, Chat, Settings",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-errand-light.jpg",
+          "caption": "Loocal: the Errands set, light",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "title": "Model selector",
+      "description": "Model selector with a paint mode. A centred capsule hugging the current model's name that widens into a drag carousel. Picture models sit past a brush-marked gap that takes extra effort to cross, and landing on one turns the capsule to wet flowing paint, pours paint across the screen and turns the empty chat into a painter's page. Use for picking modes, models or engines where one category deserves its own world.",
+      "category": "components",
+      "path": "md/components/model-selector.md",
+      "guide": "dist/guides/model-selector.html",
+      "lines": 50,
+      "bytes": 4176,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-selector.gif",
+          "caption": "The model selector expands and returns to a chat model",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-paint-pour.gif",
+          "caption": "Crossing the brush floods the screen and reveals the painter’s page",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-paint-selector.jpg",
+          "caption": "Wet paint on a picture model",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-paint-page.jpg",
+          "caption": "The painter's page",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-chat-dark.jpg",
+          "caption": "At rest on a chat model",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "errand-bots",
+      "title": "Errand bots",
+      "description": "Errand bots. Background AI agents given a face, each a glossy ink pebble with two pill eyes that blink, glance, follow your typing and change mood (15 moods). One big bot on the errand page catches the task you hand it, and a crew of small bots shows what's running, each card saying its state. Use to make background agents, jobs or automations feel present and legible.",
+      "category": "components",
+      "path": "md/components/errand-bots.md",
+      "guide": "dist/guides/errand-bots.html",
+      "lines": 67,
+      "bytes": 4326,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-errand-crew.jpg",
+          "caption": "The bot and its crew",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-moods.png",
+          "caption": "Fifteen moods",
+          "source": "Loocal · rendered in the Simulator"
+        },
+        {
+          "src": "previews/img/loocal-errand-light.jpg",
+          "caption": "Light: ink on paper",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-results.jpg",
+          "caption": "The Results destination keeps completed errands together",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "tool-capsules",
+      "title": "Tool islands",
+      "description": "Tool islands. Glossy capsules set inline in a monochrome prompt, one per tool, connector or attachment, each painted edge to edge with a tiny scene of the app it stands for (a scrap of map for Maps, a ruled page with today's date for Calendar). The one splash of colour on the page. Use for AI composers, mentions and any structured token living in free text.",
+      "category": "components",
+      "path": "md/components/tool-capsules.md",
+      "guide": "dist/guides/tool-capsules.html",
+      "lines": 46,
+      "bytes": 3504,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-chat-dark.jpg",
+          "caption": "Maps and Calendar islands in a prompt",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-map-widget.jpg",
+          "caption": "What a Maps island brings back",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "command-bar",
+      "title": "Command bar",
+      "description": "Peek-style command bar with a pill-shaped input, an unbroken list of icon-led results, and compact keyboard controls at the bottom. Use for launchers, browser omniboxes, and app-wide search.",
+      "category": "components",
+      "path": "md/components/command-bar.md",
+      "guide": "dist/guides/command-bar.html",
+      "lines": 43,
+      "bytes": 2980,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/command-bar.gif",
+          "caption": "⌘K over GitHub",
+          "source": "Peek · README media"
+        },
+        {
+          "src": "previews/img/quick-peek.gif",
+          "caption": "Quick Peek from any app",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "agents-popover",
+      "title": "Agents popover",
+      "description": "Agents popover. A compact list of the coding agents (Claude Code, Codex) running on this machine, showing what each is doing now, its last few steps, and a pulsing status dot (working, waiting for you, idle), opened from a small pill in the toolbar. Use to surface background agents, builds or jobs inside another app without a dashboard.",
+      "category": "components",
+      "path": "md/components/agents-popover.md",
+      "guide": "dist/guides/agents-popover.html",
+      "lines": 41,
+      "bytes": 2586,
+      "featured": false,
+      "previews": []
+    },
+    {
+      "name": "liquid-metal",
+      "title": "Liquid metal",
+      "description": "Liquid metal rim. A thin, slowly flowing chrome outline with faint red/blue fringes around a black face and a white icon. It speeds up on hover and surges on click. Use for the one hero control per screen (send, primary action, profile card) on an OLED surface.",
+      "category": "components",
+      "path": "md/components/liquid-metal.md",
+      "guide": "dist/guides/liquid-metal.html",
+      "lines": 61,
+      "bytes": 4035,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/peek-mobile-tabs.jpg",
+          "caption": "Metal rims on the tabs screen",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/quick-peek.gif",
+          "caption": "Quick Peek's metal send button",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "dither",
+      "title": "Dither",
+      "description": "Ordered dithering and halftone. Draw spheres, icons, hero art and backgrounds as dots on a 4×4 Bayer grid, so tone comes from how many dots are on rather than blur or alpha, with an optional chrome gradient fill. Use for hero art, empty states, app icons, loaders and anywhere a gradient would otherwise be used.",
+      "category": "components",
+      "path": "md/components/dither.md",
+      "guide": "dist/guides/dither.html",
+      "lines": 105,
+      "bytes": 5263,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/new-tab.gif",
+          "caption": "Peek's new tab globe",
+          "source": "Peek · README media"
+        },
+        {
+          "src": "previews/img/peek-mobile-newtab.jpg",
+          "caption": "The same globe on the phone",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "ascii-field",
+      "title": "ASCII field",
+      "description": "ASCII field. Turn images, scenes or simulations into monospaced character art on a canvas, with brightness mapped to a glyph ramp, a gentle column wave, masked edges and low opacity. Use for ambient backgrounds, hero art, terminal-flavoured READMEs and playful empty states.",
+      "category": "components",
+      "path": "md/components/ascii-field.md",
+      "guide": "dist/guides/ascii-field.html",
+      "lines": 71,
+      "bytes": 4393,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-login.jpg",
+          "caption": "Soma's sign-in, an ASCII shark in the water",
+          "source": "Soma · web",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-questions.jpg",
+          "caption": "The quiet ocean behind Questions",
+          "source": "Soma · web",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "pass-card",
+      "title": "Pass card",
+      "description": "Pass card. A dark profile or stats card printed like a logistics label, with a big chrome number up the left edge, a name, a grid of locally counted stats, a halftone band, a tear line and a barcode stub. It tilts in 3D toward the pointer with a halftone glare, and exports as a PNG. Use for profiles, receipts, achievements, release cards and shareable summaries.",
+      "category": "components",
+      "path": "md/components/pass-card.md",
+      "guide": "dist/guides/pass-card.html",
+      "lines": 87,
+      "bytes": 5896,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/profile.png",
+          "caption": "Settings › Profile",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "body-3d",
+      "title": "3D body",
+      "description": "3D body. A low-poly planar human you drag to turn, pinch to zoom and tap to inspect, with a one-paragraph summary beside it, small points where measurements live, and a close-up panel (big number, unit, sparkline, one-line explanation, page dots) when you tap a region. Double-tap returns to the whole body. Use for health, fitness or any data that belongs to a place on the body or an object.",
+      "category": "components",
+      "path": "md/components/body-3d.md",
+      "guide": "dist/guides/body-3d.html",
+      "lines": 50,
+      "bytes": 3373,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-body.gif",
+          "caption": "Rotate the body, zoom into Blood oxygen and swipe to the next measurement",
+          "source": "Soma · iOS Simulator Safari, sample data"
+        },
+        {
+          "src": "previews/img/soma-body.jpg",
+          "caption": "The 3D body and the daily summary",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-metric.jpg",
+          "caption": "The Blood oxygen measurement panel",
+          "source": "Soma · iOS Simulator Safari, sample data",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "composer-trays",
+      "title": "Composer trays",
+      "description": "Composer trays. The + button unrolls into a capsule tray of attachment icons (Photos, Camera, Files, Connectors) that pages to a row of connectors (Search, Maps, Calendar, Reminders, Clipboard, Web, Integrations). Picking one drops its island into the prompt at the cursor. Attachments float above the prompt as tilted paper and prints. Use for AI composers and any input with attachable sources.",
+      "category": "components",
+      "path": "md/components/composer-trays.md",
+      "guide": "dist/guides/composer-trays.html",
+      "lines": 40,
+      "bytes": 2883,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-trays.gif",
+          "caption": "Open Attach, pick the Maps connector, then hold Send to reveal the persona choices",
+          "source": "Loocal · iOS Simulator"
+        },
+        {
+          "src": "previews/img/loocal-attach-tray.jpg",
+          "caption": "Photos, Camera, Files and Connectors",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-connectors-tray.jpg",
+          "caption": "The connector picker",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-persona-capsule.jpg",
+          "caption": "The persona capsule unrolls from Send",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-new-chat.jpg",
+          "caption": "The composer at rest before opening a tray",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "live-activity",
+      "title": "Live Activity",
+      "description": "Live Activity island. The app's presence in the Dynamic Island while it works in the background, with the loop mark on the left and the errand bot on the right, which sleeps (closed eyes and a drifting \"z\") when a reply is waiting for you. One colour on black. Use for background AI work, downloads or agents that report to the Dynamic Island.",
+      "category": "components",
+      "path": "md/components/live-activity.md",
+      "guide": "dist/guides/live-activity.html",
+      "lines": 41,
+      "bytes": 2224,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-island-sleep.png",
+          "caption": "The sleeping pebble in the compact island",
+          "source": "Loocal · rendered in the Simulator"
+        }
+      ]
+    },
+    {
+      "name": "metal-nav",
+      "title": "Metal pill nav",
+      "description": "Metal pill navigation. A centred capsule of icon-and-label tabs where the chosen tab sits on a dark face ringed in flowing liquid metal, which glides to the new tab and surges as it lands. Used for settings sections and the tabs, private, history and downloads switcher. Use for section navigation inside menus, sheets and settings.",
+      "category": "components",
+      "path": "md/components/metal-nav.md",
+      "guide": "dist/guides/metal-nav.html",
+      "lines": 35,
+      "bytes": 2382,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/profile.png",
+          "caption": "The native Settings navigation with Profile selected",
+          "source": "Peek · README media"
+        },
+        {
+          "src": "previews/img/peek-mobile-tabs.jpg",
+          "caption": "Peek Mobile’s tab, private, history and downloads switcher",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "midna-desktop",
+      "title": "Midna desktop",
+      "description": "Midna desktop layer for Windows 11. A transparent menu bar on every display (Midna or Rupee mark, bold app name, the app's own menus, tray, search, a Rupee gem with a travelling sheen), a floating Acrylic dock with groups, window previews and a downloads stack, and glass widgets (clock, calendar, system, network, focus, storage, battery) in wide and compact sizes. Use for desktop shells, launchers and widget systems.",
+      "category": "components",
+      "path": "md/components/midna-desktop.md",
+      "guide": "dist/guides/midna-desktop.html",
+      "lines": 53,
+      "bytes": 4668,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/midna/clock.png",
+          "caption": "Clock · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/clock-compact.png",
+          "caption": "Clock · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/calendar.png",
+          "caption": "Calendar · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/calendar-compact.png",
+          "caption": "Calendar · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/system.png",
+          "caption": "System · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/system-compact.png",
+          "caption": "System · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/network.png",
+          "caption": "Network · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/network-compact.png",
+          "caption": "Network · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/focus.png",
+          "caption": "Focus · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/focus-compact.png",
+          "caption": "Focus · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/storage.png",
+          "caption": "Storage · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/storage-compact.png",
+          "caption": "Storage · compact",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/battery.png",
+          "caption": "Battery · wide",
+          "source": "Midna · app widget preview"
+        },
+        {
+          "src": "previews/img/midna/battery-compact.png",
+          "caption": "Battery · compact",
+          "source": "Midna · app widget preview"
+        }
+      ]
+    },
+    {
+      "name": "new-tab",
+      "title": "New tab",
+      "description": "New tab page. A vignetted page with the dithered chrome globe slowly turning and a bare blinking caret in the middle, with bookmarks along the top. Typing searches, opens a site or asks Chat from the same line. On mobile it's a search capsule with an Ask / New tab menu above it. Use for start pages, launchers and empty states that should feel calm.",
+      "category": "components",
+      "path": "md/components/new-tab.md",
+      "guide": "dist/guides/new-tab.html",
+      "lines": 36,
+      "bytes": 2393,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/peek-mobile-newtab.jpg",
+          "caption": "The search capsule and Ask / New tab menu",
+          "source": "Peek Mobile · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/new-tab.gif",
+          "caption": "The desktop globe and central search field",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "title": "Onboarding",
+      "description": "Onboarding. Four full-screen steps with a live 3D body picker, notification and data choices, a gesture guide, segmented progress and an ASCII ocean backdrop. Body and data choices are saved when the page dissolves into home. Use for first-run flows that need an illustration choice and explicit consent.",
+      "category": "components",
+      "path": "md/components/onboarding.md",
+      "guide": "dist/guides/onboarding.html",
+      "lines": 40,
+      "bytes": 2631,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-onboard-male.jpg",
+          "caption": "The body picker with the male illustration",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-onboard-female.jpg",
+          "caption": "The same step with the female illustration",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-onboard-1.jpg",
+          "caption": "Welcome and progress",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-onboard-consent.jpg",
+          "caption": "Notification and data consent choices",
+          "source": "Soma · web, sample data",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "onbun-kit",
+      "title": "Onbun app kit",
+      "description": "Onbun app kit. Apps described once as screen JSON (layout, content and control components with bindings and actions) and drawn natively by each phone, SwiftUI with Liquid Glass on iPhone and Compose Material 3 Expressive on Android, plus an optional part on the PC island. Includes the app store design (illustrated category cards, bundles, default apps). Use when designing server-driven UIs, plug-in app formats or an app store in this style.",
+      "category": "components",
+      "path": "md/components/onbun-kit.md",
+      "guide": "dist/guides/onbun-kit.html",
+      "lines": 72,
+      "bytes": 5198,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/onbun-layout.jpg",
+          "caption": "A landscape app with a side rail, split panes and a volume slider",
+          "source": "onbun.app · live, cropped from the layout viewer"
+        },
+        {
+          "src": "previews/img/onbun-viewer.jpg",
+          "caption": "Phone layout, component tree and inspector in the layout viewer",
+          "source": "onbun.app · live"
+        },
+        {
+          "src": "previews/img/onbun-store.jpg",
+          "caption": "App store categories and bundles",
+          "source": "onbun.app · live"
+        },
+        {
+          "src": "previews/img/onbun-store-apps.jpg",
+          "caption": "App covers and discovery filters",
+          "source": "onbun.app · live"
+        }
+      ]
+    },
+    {
+      "name": "page-color",
+      "title": "Page colour",
+      "description": "Connected page colour. The active tab, address bar and container take on the colour of the site's header as you browse and change with it (GitHub dark grey, Hacker News orange), so the chrome feels like part of the page. Text and favicons flip to whatever contrasts. Use for browsers, webview shells and any chrome that frames third-party content.",
+      "category": "components",
+      "path": "md/components/page-color.md",
+      "guide": "dist/guides/page-color.html",
+      "lines": 55,
+      "bytes": 3962,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/page-color.gif",
+          "caption": "The active tab and browser chrome follow the page’s colour",
+          "source": "Peek · README media"
+        }
+      ]
+    },
+    {
+      "name": "personas",
+      "title": "Personas",
+      "description": "Personas. Up to three named system prompts, each with an icon for chat and a bot body (shape and tint) for agent errands. Switched by holding the send button (a capsule unrolls leftward) or holding the errand bot (an arc of persona bots fans out). Use for switchable AI personalities, roles or agent profiles.",
+      "category": "components",
+      "path": "md/components/personas.md",
+      "guide": "dist/guides/personas.html",
+      "lines": 54,
+      "bytes": 3795,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-persona-arc.jpg",
+          "caption": "Hold the errand bot to bring up the persona arc",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-persona-errands.jpg",
+          "caption": "Choose the bot’s shape and tint in the Errands editor",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-persona-arc.gif",
+          "caption": "The persona bots fan out above the errand bot",
+          "source": "Loocal · iOS Simulator"
+        },
+        {
+          "src": "previews/img/loocal-persona-custom.gif",
+          "caption": "Switch to Errands and try different shapes and tints",
+          "source": "Loocal · iOS Simulator"
+        },
+        {
+          "src": "previews/img/loocal-personas.jpg",
+          "caption": "Settings › Personas",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-persona-editor.jpg",
+          "caption": "The Chat tab edits the persona’s icon and instructions",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "settings-sheet",
+      "title": "Settings sheet",
+      "description": "Settings sheet. A full-height black page with a serif title and a close ×, rows with a title, a grey current value and a chevron that push sub-pages with a back arrow, uppercase mono group labels, choices as pill chips (the picked one white with a check), and credits at the end, all over a faint ASCII ocean. Use for settings, preferences and sub-menus in this style.",
+      "category": "components",
+      "path": "md/components/settings-sheet.md",
+      "guide": "dist/guides/settings-sheet.html",
+      "lines": 39,
+      "bytes": 2752,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/soma-settings.jpg",
+          "caption": "Settings above the ASCII backdrop",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-appearance.jpg",
+          "caption": "The Appearance sheet",
+          "source": "Soma · web, sample data",
+          "phone": true
+        },
+        {
+          "src": "previews/img/soma-focus-nav.jpg",
+          "caption": "Focus shortcuts above the main navigation",
+          "source": "Soma · web, sample data",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "voice-mode",
+      "title": "Voice mode",
+      "description": "Voice mode. A full-screen conversation where a soft white hill rises from the bottom, its shape swelling with your voice and the reply, with a small face that listens and thinks. What you said shows in italic serif and the reply streams in large serif above. Two buttons only, mic and close. Use for full-duplex voice assistants.",
+      "category": "components",
+      "path": "md/components/voice-mode.md",
+      "guide": "dist/guides/voice-mode.html",
+      "lines": 36,
+      "bytes": 2333,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-voice.gif",
+          "caption": "The white voice surface rises from the composer",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-voice.jpg",
+          "caption": "Voice mode with the transcript and face",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "swiftui-ink",
+      "title": "SwiftUI · Ink",
+      "description": "SwiftUI starter kit for this style. An adaptive monochrome Ink palette, Geist + Instrument Serif type helpers, InkButtonStyle, PressStyle, the Liquid Glass with fallback pattern, and rules for native-first iOS/macOS apps. Use when starting or restyling any SwiftUI or AppKit app.",
+      "category": "platform",
+      "path": "md/platform/swiftui-ink.md",
+      "guide": "dist/guides/swiftui-ink.html",
+      "lines": 118,
+      "bytes": 5660,
+      "featured": false,
+      "previews": [
+        {
+          "src": "previews/img/loocal-settings-dark.jpg",
+          "caption": "Ink palette, dark",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        },
+        {
+          "src": "previews/img/loocal-errand-light.jpg",
+          "caption": "Ink palette, light",
+          "source": "Loocal · iOS Simulator",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "name": "voice",
+      "title": "Voice",
+      "description": "Writing voice for UI copy, READMEs, docs and release notes. Plain, concrete and honest about limits, with measured numbers, real typography and no hype. Use whenever writing any user-facing text in this style, or reviewing copy.",
+      "category": "writing",
+      "path": "md/writing/voice.md",
+      "guide": "dist/guides/voice.html",
+      "lines": 56,
+      "bytes": 3991,
+      "featured": false,
+      "previews": []
+    },
+    {
+      "name": "readme",
+      "title": "README",
+      "description": "README template and rules. Centred icon and one-line pitch, black-label shields, a hero GIF, an anchor row, \"A closer look\" sections pairing media with short copy, at-a-glance tables, build/run steps, shortcuts, honest compatibility notes and credits. Use when creating or rewriting a project README.",
+      "category": "writing",
+      "path": "md/writing/readme.md",
+      "guide": "dist/guides/readme.html",
+      "lines": 113,
+      "bytes": 4823,
+      "featured": false,
+      "previews": []
+    }
+  ]
+}

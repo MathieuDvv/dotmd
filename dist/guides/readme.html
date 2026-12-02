@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="README template and rules. Centred icon and one-line pitch, black-label shields, a hero GIF, an anchor row, &quot;A closer look&quot; sections pairing media with short copy, at-a-glance tables, build/run steps, shortcuts, honest compatibility notes and credits. Use when creating or rewriting a project README.">
+  <title>README · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/writing/readme.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/readme">← README preview</a>
+      
+      <a href="../../md/writing/readme.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="readme">README</h1>
+<h2 id="references">References</h2>
+<ul><li><a href="../../previews/img/command-bar.gif">Peek’s original README media</a> · Example of a recorded feature preview.</li><li><a href="../../README.md">dot.md README</a> · A published project README in this style.</li></ul>
+<p class="lede">A README is the product page. It should show the thing within one scroll, explain it in plain words (see <code>voice</code>), and get someone building it in under a minute.</p>
+<h2 id="structure">Structure</h2>
+<ol><li><strong>Header</strong>, centred: icon (128px, with alt text describing it), <code>&lt;h1&gt;</code> name, a <strong>bold one-line pitch</strong>.</li><li><strong>Shields</strong> on one row. Black label, flat: platform/version, language, framework, <code>dependencies-0</code> when true, licence.</li><li><strong>Hero media</strong>: a GIF or PNG of the real app, 880px wide, with alt text that describes what happens in it.</li><li><strong>Anchor row</strong>: <code>Build and run · Features · Shortcuts · Compatibility</code>, bold links separated by <code> · </code>.</li><li><code>---</code></li><li><strong>A closer look</strong>: 3–6 sections. Each is an <code>###</code> title, then media and 2–4 sentences, often in a two-column <code>&lt;table&gt;</code> (55% media / 45% copy).</li><li><strong>At a glance</strong>: a table of features (<code>| Feature | What you can do |</code>), or <code>| Module | Replaces | What it does |</code> for suites.</li><li><strong>Build and run</strong>: requirements with versions, then one command block per step. Say what the script does (&quot;builds a size-optimised release binary, signs it, copies it to /Applications and launches it&quot;).</li><li><strong>Keyboard shortcuts</strong>: a table with <code>&lt;kbd&gt;</code> keys.</li><li><strong>Compatibility notes</strong>: the honest limits, by platform.</li><li><strong>Footprint / benchmarks</strong>, if relevant, with the method.</li><li><strong>Credits and licence</strong>: borrowed code, fonts, models, each with its licence.</li></ol>
+<h2 id="template">Template</h2>
+<pre><code class="language-markdown">&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;docs/media/icon.png&quot; alt=&quot;NAME’s app icon: DESCRIBE IT&quot; width=&quot;128&quot; height=&quot;128&quot;&gt;
+&lt;/p&gt;
+
+&lt;h1 align=&quot;center&quot;&gt;NAME&lt;/h1&gt;
+
+&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;ONE LINE: what it is, for whom, concretely.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img alt=&quot;macOS 26+&quot; src=&quot;https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&amp;logoColor=white&quot;&gt;
+  &lt;img alt=&quot;Swift 6.2&quot; src=&quot;https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&amp;logoColor=white&quot;&gt;
+  &lt;img alt=&quot;Zero dependencies&quot; src=&quot;https://img.shields.io/badge/dependencies-0-30D158&quot;&gt;
+  &lt;a href=&quot;LICENSE&quot;&gt;&lt;img alt=&quot;MIT License&quot; src=&quot;https://img.shields.io/badge/license-MIT-8E8E93&quot;&gt;&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;docs/media/hero.gif&quot; alt=&quot;WHAT HAPPENS IN THE GIF&quot; width=&quot;880&quot;&gt;
+&lt;/p&gt;
+
+TWO OR THREE SENTENCES: what it brings together, what it looks like, what it’s built on.
+
+&lt;p align=&quot;center&quot;&gt;
+  &lt;a href=&quot;#build-and-run&quot;&gt;&lt;b&gt;Build and run&lt;/b&gt;&lt;/a&gt; ·
+  &lt;a href=&quot;#what-you-can-do&quot;&gt;&lt;b&gt;Features&lt;/b&gt;&lt;/a&gt; ·
+  &lt;a href=&quot;#keyboard-shortcuts&quot;&gt;&lt;b&gt;Shortcuts&lt;/b&gt;&lt;/a&gt; ·
+  &lt;a href=&quot;#compatibility-notes&quot;&gt;&lt;b&gt;Compatibility&lt;/b&gt;&lt;/a&gt;
+&lt;/p&gt;
+
+---
+
+## A closer look
+
+### FEATURE
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td width=&quot;55%&quot; valign=&quot;top&quot;&gt;&lt;img src=&quot;docs/media/feature.gif&quot; alt=&quot;…&quot; width=&quot;100%&quot;&gt;&lt;/td&gt;
+    &lt;td width=&quot;45%&quot; valign=&quot;top&quot;&gt;WHAT IT DOES, HOW TO TRIGGER IT (&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt;), WHAT HAPPENS NEXT.&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+## Build and run
+
+Requires REQUIREMENTS.
+
+```bash
+git clone https://github.com/OWNER/NAME.git
+cd NAME
+scripts/build.sh --install
+```
+
+## Keyboard shortcuts
+
+| Action | Keys |
+| --- | --- |
+| Command bar | &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt; |
+
+## Compatibility notes
+
+- HONEST LIMIT AND WORKAROUND.
+
+## Credits
+
+- BORROWED THING by AUTHOR (LICENCE).</code></pre>
+<h2 id="variants">Variants</h2>
+<ul><li><strong>Playful tools</strong>: an ASCII banner instead of the icon, decorative rules (<code>/\-_=+|&lt;  ─/=  ~:*-/  ── NAME ──</code>), section numbers as `<code> </code>[ 01 ]<code> </code><code>, and badges in the project's two colours (</code>?style=flat-square&amp;labelColor=…`).</li><li><strong>Releases-only repos</strong>: say plainly that the source is private and what the repo holds, then give a <code>| Path | Contents |</code> table and the download table per platform.</li><li><strong>Profile README</strong>: an animated SVG banner, a one-line identity, then a two-column table of selected work. Each cell gets a title link, one sentence (with a French translation in italics), and stack tags as <code>&lt;code&gt;</code>.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>Every image has alt text that describes what it shows, not &quot;screenshot&quot;.</li><li>Media lives in <code>docs/media/</code>. GIFs are short loops under ~5 MB.</li><li>No badges that track vanity metrics (stars, downloads) at the top.</li><li>Old names are kept and explained once when a project is renamed (&quot;Formerly WinMore. Files named WinMore-… are identical copies for installs from before the rename.&quot;).</li></ul>
+<sub>Distilled from the Peek, Unified, Midna, PENNA, Nboard, Onbun-releases and profile READMEs.</sub>
+    </article>
+  </main>
+</body>
+</html>

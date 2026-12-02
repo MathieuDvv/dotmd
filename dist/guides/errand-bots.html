@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Errand bots. Background AI agents given a face, each a glossy ink pebble with two pill eyes that blink, glance, follow your typing and change mood (15 moods). One big bot on the errand page catches the task you hand it, and a crew of small bots shows what's running, each card saying its state. Use to make background agents, jobs or automations feel present and legible.">
+  <title>Errand bots · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/errand-bots.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/errand-bots">← Errand bots preview</a>
+      <a href="../../#/icons/loocal-agents">Icon assets</a>
+      <a href="../../md/components/errand-bots.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="errand-bots">Errand bots</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-errand-crew.jpg">The bot and its crew</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-moods.png">Fifteen moods</a> · Loocal · rendered in the Simulator</li><li><a href="../../previews/img/loocal-errand-light.jpg">Light: ink on paper</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-results.jpg">The Results destination keeps completed errands together</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">An errand is an agent task: instructions carried out on the device, now or on a schedule. Each one gets <strong>a little bot</strong>, so you can see at a glance what's running, what's done and what tripped.</p>
+<h2 id="the-bot">The bot</h2>
+<ul><li><strong>Body</strong>: a tilted pebble, wider than tall and sitting a little lower on the left, &quot;a river stone at rest&quot;. It's ink on paper, so it flips with dark mode (white pebble on black, black pebble on white), with a soft gloss from top-left to bottom-right.</li><li><strong>Eyes</strong>: two vertical pills. They <strong>blink</strong>, <strong>glance around</strong> on their own, <strong>follow the text you type</strong>, and change with mood.</li><li><strong>Idle life</strong>: breathing, blinking and glancing. Left alone for a while it dozes off, and any touch wakes it. Off for tiny list icons.</li><li><strong>Reactions</strong>: a <code>reaction</code> counter makes it hop, plus short-lived faces and lines after a poke or a handoff.</li><li><strong>Personas</strong> get their own body shape (pebble, round, squircle, capsule, droplet, rounded triangle) and a muted tint that still sits quietly in the monochrome app.</li></ul>
+<h3 id="moods">Moods</h3>
+<p><code>neutral</code> · <code>attentive</code> · <code>curious</code> · <code>excited</code> · <code>working</code> · <code>happy</code> (^ ^) · <code>sad</code> · <code>sleepy</code> (‿ ‿) · <code>waiting</code> · <code>love</code> (hearts) · <code>surprised</code> · <code>wink</code> · <code>dizzy</code> (× ×) · <code>proud</code> (smug half-lids) · <code>annoyed</code> (flat slanted lids)</p>
+<h2 id="the-errand-page">The errand page</h2>
+<ol><li><strong>The bot in the middle</strong>, big, with a one-line headline in Instrument Serif under it (&quot;Back with <em>results.</em>&quot;).</li><li><strong>The crew</strong> below it: one card per errand in flight or just done, side by side in a 2-column grid. Each card holds a small bot whose face is the status (working, happy when done, dizzy when it failed), a title, and &quot;Done · tap to read&quot;.</li><li><strong>The composer</strong>: &quot;Describe an errand&quot;, with <strong>Sources</strong> (which connected data it may read) and a <strong>cadence</strong> chip (Now, Daily, Weekly) inside it, plus voice and send.</li><li><strong>Handoff</strong>: sending turns the draft into a <strong>ticket</strong> that flies up to the bot, which catches it. Then a new crew card appears.</li><li><strong>Hold the bot</strong> to open the persona arc: slide to a persona's bot and let go.</li></ol>
+<h2 id="rules">Rules</h2>
+<ul><li>A face is a status. Don't add a separate status icon or colour dot.</li><li>Results are kept on the device. A run can be continued in a chat.</li><li>The bot is the app icon too (rendered at 1024, light and dark), and its sleeping version (closed eyes and a &quot;z&quot;) sits on the Dynamic Island while a reply waits for you.</li><li>Respect reduced motion: no idle animation and no hop, just faces.</li></ul>
+<h2 id="pebble-path-unit-square">Pebble path (unit square)</h2>
+<pre><code class="language-swift">struct PebbleShape: Shape {
+    func path(in rect: CGRect) -&gt; Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -&gt; CGPoint { CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height) }
+        var path = Path()
+        path.move(to: p(0.03, 0.59))
+        path.addCurve(to: p(0.45, 0.14), control1: p(0.01, 0.33), control2: p(0.21, 0.15))
+        path.addCurve(to: p(0.97, 0.44), control1: p(0.71, 0.13), control2: p(0.97, 0.23))
+        path.addCurve(to: p(0.55, 0.87), control1: p(0.97, 0.67), control2: p(0.79, 0.87))
+        path.addCurve(to: p(0.03, 0.59), control1: p(0.29, 0.87), control2: p(0.05, 0.82))
+        path.closeSubpath()
+        return path
+    }
+}</code></pre>
+<pre><code class="language-svg">&lt;path d=&quot;M3 59C1 33 21 15 45 14C71 13 97 23 97 44C97 67 79 87 55 87C29 87 5 82 3 59Z&quot;/&gt;  &lt;!-- viewBox 0 0 100 100 --&gt;</code></pre>
+<sub>Distilled from Loocal's <code>Errands.swift</code>, <code>Pebble.swift</code> and <code>Shared/PebbleShape.swift</code>. Captured in the iOS Simulator (<code>-uiDemo -crewDemo</code>), moods rendered with <code>-renderMoods</code>.</sub>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="New tab page. A vignetted page with the dithered chrome globe slowly turning and a bare blinking caret in the middle, with bookmarks along the top. Typing searches, opens a site or asks Chat from the same line. On mobile it's a search capsule with an Ask / New tab menu above it. Use for start pages, launchers and empty states that should feel calm.">
+  <title>New tab · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/new-tab.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/new-tab">← New tab preview</a>
+      
+      <a href="../../md/components/new-tab.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="new-tab">New tab</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/peek-mobile-newtab.jpg">The search capsule and Ask / New tab menu</a> · Peek Mobile · iOS Simulator</li><li><a href="../../previews/img/new-tab.gif">The desktop globe and central search field</a> · Peek · README media</li></ul>
+<p class="lede">Almost nothing. There's <strong>a globe, a caret and your bookmarks</strong>, and it's still the most powerful field in the app: typing goes to search, to a URL, or to Chat.</p>
+<h2 id="mac">Mac</h2>
+<ul><li><strong>Background</strong>: a vignette. Dark mode is a soft charcoal middle sinking to true OLED black at the edges. Light mode is a near-white middle warming to soft orange. The top fades fully into the edge colour so the tab and toolbar above flow into the page (see <code>page-color</code>). Private windows are flat black with no glow, plus one line saying nothing here is kept.</li><li><strong>The globe</strong>: the dithered chrome sphere (see <code>dither</code>), turning once every 26 s.</li><li><strong>The caret</strong>: a bare blinking caret in the middle. There's no box, no placeholder and no &quot;Search Google&quot;. Clicking anywhere on the empty page keeps focus in the field.</li><li><strong>Typing</strong> opens the command bar's suggestions in place: a web search, open tabs, history and an &quot;Ask Chat&quot; line (see <code>command-bar</code>).</li><li><strong>Bookmarks</strong> along the top: favicon tiles with truncated titles.</li></ul>
+<h2 id="mobile">Mobile</h2>
+<ul><li>The same globe, smaller, above a <strong>search capsule</strong> (&quot;Search or enter address&quot;, magnifier in a dark disc on the left, metal-ringed ↑ on the right).</li><li>A floating <strong>menu card</strong> above the field with two rows: ✦ <strong>Ask</strong> and + <strong>New tab</strong>, on a <code>#232325</code> card with a 1 px hairline divider.</li><li>The keyboard comes up at once. Dismissing it leaves the globe centred.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>No logo, no tiles grid, no news. The page waits for you.</li><li>One field, three destinations: search, address and Ask. Never three boxes.</li><li>The globe is decoration. It's <code>aria-hidden</code> and pauses with reduced motion.</li></ul>
+<sub>Distilled from Peek's <code>NewTabView.swift</code> (Mac) and <code>NewTabView.swift</code> (Peek Mobile). Captured from Peek's README media and the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

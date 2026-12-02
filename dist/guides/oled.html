@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="OLED black design system. True-black canvas, near-black surfaces stepped in tiny increments, hairline borders instead of shadows, monochrome with colour only where it carries meaning. Use when building any dark interface, app, site or widget in this style.">
+  <title>OLED · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/design/oled.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/oled">← OLED preview</a>
+      
+      <a href="../../md/design/oled.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="oled">OLED</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-body.jpg">Soma, dark</a> · Soma · web</li><li><a href="../../previews/img/loocal-settings-dark.jpg">Loocal Settings</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/peek-mobile-tabs.jpg">Peek tabs</a> · Peek Mobile · iOS Simulator</li></ul>
+<p class="lede">A dark system built for OLED panels. The canvas is <code>#000</code>, so those pixels are off and the hardware edge disappears into the UI. Everything else is near-black, layered in very small steps, separated by translucent white hairlines.</p>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Black is the material, not a theme.</strong> The canvas is pure <code>#000</code>. Bezels, notches, rounded screen corners and menu bars should melt into it.</li><li><strong>Layers step up by a few units.</strong> A raised surface is <code>#09090b</code>, not <code>#222</code>. Depth comes from stacking these steps. Large grey slabs are not used.</li><li><strong>Hairlines, not shadows.</strong> Drop shadows vanish on black. Separate surfaces with 1px translucent white lines (<code>#ffffff20</code>). A shadow is used only when something floats over content.</li><li><strong>Monochrome by default, colour by meaning.</strong> The interface is greys and white. Colour appears only when it carries information: a tool's identity, an album cover, the site's header colour, a destructive action. One splash per view.</li><li><strong>Tone through dots, not blur.</strong> Gradients, glows and glassy blur blobs are avoided. Tone is carried by dithering, halftone and ASCII (see <code>dither</code>, <code>ascii-field</code>).</li><li><strong>Quiet until touched.</strong> At rest, controls are thin and grey. They brighten on hover or focus, and they never jump around.</li></ol>
+<h2 id="tokens">Tokens</h2>
+<pre><code class="language-css">:root {
+  color-scheme: dark;
+
+  /* Surfaces: each step is a few units brighter than the last */
+  --bg:        #000000;  /* canvas, OLED off */
+  --base:      #060608;  /* page body when the canvas needs a hint of lift */
+  --island:    #09090b;  /* floating pill / island */
+  --card:      #0c0c10;  /* list rows, cards */
+  --raised:    #101014;  /* panels, inputs, store tiles */
+  --paper:     #111114;  /* sheets */
+  --control:   #1b1b20;  /* buttons, chips at rest */
+  --control-2: #27272d;  /* hover / pressed */
+
+  /* Ink */
+  --text:      #eeeeef;  /* primary, never pure #fff for body copy */
+  --bright:    #ffffff;  /* hover, focus, the one thing that must pop */
+  --secondary: #a3a3ac;
+  --tertiary:  #777780;
+  --faint:     #4a4a52;  /* disabled, placeholder decoration */
+
+  /* Lines */
+  --line:      #ffffff20; /* hairline, 1px */
+  --line-2:    #ffffff38; /* stronger divider, input border */
+  --line-3:    #ffffff70; /* outline button border on hover */
+
+  /* Signal colours, used sparingly and only for meaning */
+  --red:    #ff453a;
+  --orange: #ff9f0a;
+  --amber:  #ffd60a;
+  --green:  #30d158;
+  --blue:   #0a84ff;
+  --pink:   #ff375f;
+
+  /* Shape */
+  --r-0: 0;        /* brutalist cards, store tiles, panels */
+  --r-tile: 10px;  /* icon glyph tiles */
+  --r-row: 11px;   /* list rows inside an island */
+  --r-pill: 999px; /* buttons, islands, chips */
+
+  /* Elevation (only for floating things over content) */
+  --float: 0 8px 30px #0006;
+}</code></pre>
+<h3 id="light-pair">Light pair</h3>
+<p>When an OLED app also ships a light appearance, invert the ink and paper. Do not design a second system. See <code>paper</code>.</p>
+<div class="table"><table><thead><tr><th>Role</th><th>Dark</th><th>Light</th></tr></thead><tbody><tr><td>paper</td><td><code>#0A0A0A</code></td><td><code>#FFFFFF</code></td></tr><tr><td>primary</td><td><code>#F4F4F4</code></td><td><code>#111111</code></td></tr><tr><td>secondary</td><td><code>#9A9A9A</code></td><td><code>#6B6B6B</code></td></tr><tr><td>tertiary</td><td><code>#6B6B6B</code></td><td><code>#9A9A9A</code></td></tr><tr><td>fill (bubbles, selected pill)</td><td><code>#1C1C1C</code></td><td><code>#F2F2F2</code></td></tr><tr><td>hairline</td><td><code>#262626</code></td><td><code>#E8E8E8</code></td></tr></tbody></table></div>
+<h2 id="rules">Rules</h2>
+<p><strong>Surfaces</strong></p>
+<ul><li>A card on black uses <code>background: var(--card)</code> plus <code>border: 1px solid var(--line)</code>. Don't use both a shadow and a border.</li><li>Panels and tiles default to <code>border-radius: 0</code>. Rounding is for things you hold: pills, buttons, glyph tiles, islands.</li><li>A floating island over content gets <code>background: var(--island); border: 1px solid #ffffff34; box-shadow: var(--float)</code>.</li></ul>
+<p><strong>Buttons</strong></p>
+<ul><li>Primary: light pill. <code>background: #eeeeef; color: #0b0b0e; border: 1px solid #eeeeef; border-radius: 25px; min-height: 46px; padding: 10px 22px; font-weight: 600–700; font-size: 12–13px</code>.</li><li>Secondary: outline pill. <code>border: 1px solid #ffffff40; background: transparent</code>. Hover is <code>background: #ffffff09</code>.</li><li>No lift, scale or shadow on hover in dark mode. Hover changes fill or brightness only.</li><li>Press: scale <code>.96–.97</code>, opacity <code>.85</code> (see <code>motion</code>).</li></ul>
+<p><strong>Text</strong></p>
+<ul><li>Body copy is <code>--text</code> on <code>--bg</code>. Paragraphs default to <code>--secondary</code>, and headings are the only thing at full <code>--text</code>.</li><li>Selection: <code>::selection { background: #eeeeef; color: #09090b; }</code>.</li><li>Focus: <code>outline: 1px solid #fff; outline-offset: 5px; border-radius: 4px;</code>. It must stay visible on black.</li></ul>
+<p><strong>Icons</strong></p>
+<ul><li>Stroke icons, <code>stroke-width: 1.7</code>, round caps and joins, <code>currentColor</code>.</li><li>Monochrome glyphs inside tiles: <code>filter: brightness(0) invert(1)</code> on raster logos so every brand mark becomes white.</li><li>Favicons and logos that are near-black get recoloured to the text colour so they never disappear.</li></ul>
+<p><strong>Colour by meaning</strong></p>
+<ul><li>Derive accent colour from content when content exists: the dominant colour of an album cover, a site's header colour. Use white when that colour is close to black.</li><li>Pick black or white text on a coloured fill by WCAG contrast. Don't hand-pick it.</li><li>Tool or connector identity colours (Maps green, Calendar red, Reminders orange, Web blue, Files amber, Photos pink) live only inside small capsules.</li></ul>
+<p><strong>Decoration</strong></p>
+<ul><li>Background art sits at opacity <code>.08–.22</code> and is masked with a vertical gradient so it fades before content: <code>mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 78%, transparent)</code>.</li><li>Paper grain (<code>feTurbulence</code> overlay) is for paper mode only. Turn it off on OLED.</li><li>Never stack backdrop blur on pure black. There's nothing behind it to blur.</li></ul>
+<p><strong>Edges</strong></p>
+<ul><li>On full-screen surfaces, paint the safe areas black (<code>env(safe-area-inset-*)</code>) and let content inset.</li><li>On desktop, a black menu bar plus rounded black screen corners hides the notch. The UI should look like it was cut from the panel itself.</li></ul>
+<h2 id="starter-css">Starter CSS</h2>
+<pre><code class="language-css">*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{color:var(--secondary)}
+a{color:inherit;text-underline-offset:.24em}
+a:hover{color:var(--bright)}
+:where(a,button,input,textarea):focus-visible{outline:1px solid #fff;outline-offset:5px;border-radius:4px}
+::selection{background:#eeeeef;color:#09090b}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card{background:var(--card);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 22px;border:1px solid #ffffff40;border-radius:25px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:#ffffff09}
+.btn.primary{background:#eeeeef;color:#0b0b0e;border-color:#eeeeef}
+.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</code></pre>
+<h2 id="don-t">Don't</h2>
+<ul><li>Don't use <code>#121212</code> Material-grey backgrounds or blue-tinted dark themes.</li><li>Don't add coloured glows, neon gradients or glassmorphism blobs.</li><li>Don't use pure <code>#fff</code> for long body text, because it blooms on OLED. Keep it for hover and focus.</li><li>Don't use a shadow and a border on the same element.</li><li>Don't add colour for decoration. If you can't say what a colour means, make it grey.</li></ul>
+<sub>Distilled from Onbun's night theme, Peek, Loocal's <code>Ink</code> palette and Unified's screen corners.</sub>
+    </article>
+  </main>
+</body>
+</html>

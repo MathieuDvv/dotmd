@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Liquid metal rim. A thin, slowly flowing chrome outline with faint red/blue fringes around a black face and a white icon. It speeds up on hover and surges on click. Use for the one hero control per screen (send, primary action, profile card) on an OLED surface.">
+  <title>Liquid metal · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/liquid-metal.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/liquid-metal">← Liquid metal preview</a>
+      
+      <a href="../../md/components/liquid-metal.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="liquid-metal">Liquid metal</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/peek-mobile-tabs.jpg">Metal rims on the tabs screen</a> · Peek Mobile · iOS Simulator</li><li><a href="../../previews/img/quick-peek.gif">Quick Peek's metal send button</a> · Peek · README media</li></ul>
+<p class="lede">Liquid metal with a few brutalist edges. A control is a <strong>black face</strong> (<code>#202020 → #000000</code>, top to bottom) inside a <strong>2px rim of flowing chrome</strong>. Bright and dark bands drift at an angle, with faint red and blue fringes like light splitting on polished steel. The rim is the only shiny thing on the screen.</p>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>One per view.</strong> Use it for the send button, the primary action, the profile pass or the active pane. Everything else stays matte.</li><li><strong>Speed tells state.</strong> The rim flows at <code>0.6</code> at rest, <code>1</code> on hover, and surges to <code>2.4</code> for ~600ms after a click before easing back.</li><li><strong>Face dips when pressed.</strong> Scale the face (not the rim) to <code>.94</code>, and send a soft white ripple out from the click point.</li><li><strong>Icon is white</strong>, 1.7px stroke, centred.</li><li><strong>Inactive panes dim the rim</strong> (<code>intensity .35</code>) instead of removing it, so layout never shifts.</li><li>Only the edge strip is drawn. A large pane costs no more than its outline.</li><li>Pause it when the window is hidden or occluded, and freeze it on a still frame under reduced motion.</li></ul>
+<h2 id="css-version">CSS version</h2>
+<p>A conic chrome gradient rotating behind a masked ring, plus two offset hue fringes. It's close to the Metal shader and runs anywhere.</p>
+<pre><code class="language-css">@property --a { syntax: '&lt;angle&gt;'; inherits: false; initial-value: 0deg; }
+
+.metal{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(#202020,#000);color:#fff;border:0;cursor:pointer;isolation:isolate;
+  --speed:6s; transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.metal::before,.metal::after{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;z-index:-1;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:flow var(--speed) linear infinite}
+.metal::before{background:conic-gradient(from var(--a),#fff,#9a9da3 12%,#f4f5f7 22%,#2a2b2e 34%,#d6d8dc 46%,#55585e 58%,#fff 70%,#3a3b3f 84%,#fff)}
+.metal::after{background:conic-gradient(from calc(var(--a) + 8deg),#ff3b3000 0 30%,#ff3b3055 34%,#0000 38% 62%,#0a84ff55 66%,#0000 70%);mix-blend-mode:screen}
+.metal:hover{--speed:3.6s}
+.metal.surge{--speed:1.5s}
+.metal:active{transform:scale(.94)}
+@keyframes flow{to{--a:360deg}}
+@media (prefers-reduced-motion:reduce){.metal::before,.metal::after{animation:none}}</code></pre>
+<pre><code class="language-js">// Surge for a moment after a click, then settle back to the hover/rest speed.
+document.querySelectorAll('.metal').forEach(b =&gt; b.addEventListener('click', () =&gt; {
+  b.classList.add('surge'); clearTimeout(b._t); b._t = setTimeout(() =&gt; b.classList.remove('surge'), 600);
+}));</code></pre>
+<h2 id="native">Native</h2>
+<p>On macOS and iOS this is a Metal fragment shader (a port of Paper Shaders' <em>liquid metal</em>, the version used by Hyperiux's Metallic Button, MIT). Simplex-noise bands are mapped through a chrome ramp, with the R and B channels sampled at slightly offset positions to get the fringes. It's drawn into a <code>CAMetalLayer</code> covering only four strips along the rounded edge, driven by a <code>CADisplayLink</code>, and the link is invalidated when the view leaves its window. Parameters: <code>cornerRadius</code>, <code>rimWidth = 2</code>, <code>patternSize</code> (fixed for big panes so band density stays constant), <code>speed</code>, <code>intensity</code>, <code>time</code>.</p>
+<p>On iOS 26 / macOS 26, combine it with the system <strong>Liquid Glass</strong> button on surfaces that already use glass, and fall back to a system material on older versions.</p>
+<sub>Distilled from Peek's <code>MetallicRim</code>, <code>MetallicButton</code> and Profile ticket.</sub>
+    </article>
+  </main>
+</body>
+</html>

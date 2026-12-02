@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Onbun app kit. Apps described once as screen JSON (layout, content and control components with bindings and actions) and drawn natively by each phone, SwiftUI with Liquid Glass on iPhone and Compose Material 3 Expressive on Android, plus an optional part on the PC island. Includes the app store design (illustrated category cards, bundles, default apps). Use when designing server-driven UIs, plug-in app formats or an app store in this style.">
+  <title>Onbun app kit · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/onbun-kit.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/onbun-kit">← Onbun app kit preview</a>
+      
+      <a href="../../md/components/onbun-kit.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="onbun-app-kit">Onbun app kit</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/onbun-layout.jpg">A landscape app with a side rail, split panes and a volume slider</a> · onbun.app · live, cropped from the layout viewer</li><li><a href="../../previews/img/onbun-viewer.jpg">Phone layout, component tree and inspector in the layout viewer</a> · onbun.app · live</li><li><a href="../../previews/img/onbun-store.jpg">App store categories and bundles</a> · onbun.app · live</li><li><a href="../../previews/img/onbun-store-apps.jpg">App covers and discovery filters</a> · onbun.app · live</li></ul>
+<p class="lede">An Onbun app runs on the PC. The phones <strong>only draw</strong> its <code>ui/screen.json</code> with native components, so an app is written once for every phone. When something looks wrong on one phone, fix that phone's renderer. When the format can't express something, add a component to the kit and implement it in <strong>both</strong> renderers.</p>
+<h2 id="a-screen">A screen</h2>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;screen&quot;, &quot;title&quot;: &quot;Hello&quot;, &quot;chrome&quot;: &quot;fullscreen&quot;, &quot;accent&quot;: &quot;teal&quot;,
+  &quot;state&quot;: { &quot;query&quot;: &quot;&quot; },
+  &quot;bar&quot;: {
+    &quot;leading&quot;:  [{ &quot;type&quot;: &quot;label&quot;, &quot;text&quot;: &quot;$pc&quot;, &quot;symbol&quot;: &quot;desktopcomputer&quot;, &quot;glass&quot;: true, &quot;shape&quot;: &quot;capsule&quot;, &quot;padding&quot;: [0, 14], &quot;height&quot;: 42 }],
+    &quot;trailing&quot;: [{ &quot;type&quot;: &quot;button&quot;, &quot;variant&quot;: &quot;glass&quot;, &quot;symbol&quot;: &quot;plus&quot;, &quot;action&quot;: { &quot;command&quot;: &quot;add&quot;, &quot;value&quot;: 1 } }]
+  },
+  &quot;body&quot;: { &quot;type&quot;: &quot;scroll&quot;, &quot;children&quot;: [
+    { &quot;type&quot;: &quot;each&quot;, &quot;items&quot;: &quot;$items&quot;, &quot;as&quot;: &quot;item&quot;,
+      &quot;template&quot;: { &quot;type&quot;: &quot;row&quot;, &quot;title&quot;: &quot;$item.title&quot;, &quot;subtitle&quot;: &quot;{{item.created|age}}&quot;, &quot;accessory&quot;: &quot;chevron&quot;,
+                    &quot;action&quot;: { &quot;cover&quot;: &quot;detail&quot;, &quot;params&quot;: &quot;$item&quot; } } } ] },
+  &quot;covers&quot;: { &quot;detail&quot;: { &quot;body&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;$params.title&quot;, &quot;style&quot;: &quot;title2&quot; } } }
+}</code></pre>
+<ul><li><strong>Bindings</strong>: <code>&quot;$items&quot;</code>, <code>&quot;$item.title&quot;</code>, <code>&quot;{{count}} hellos&quot;</code>, and operators such as <code>{&quot;if&quot;: [{&quot;gt&quot;: [&quot;$count&quot;, 0]}, &quot;Some&quot;, &quot;None&quot;]}</code>.</li><li><strong>Screen state</strong> (<code>$ui.name</code>) holds what only the phone cares about, changed with <code>set</code> / <code>toggle</code>.</li><li><strong>Actions</strong>: <code>command</code> (to the backend), <code>sheet</code>, <code>cover</code>, <code>dismiss</code>, <code>open</code>, <code>set</code>, <code>haptic</code>. A list runs in order, and a failing command runs its <code>onError</code>.</li><li><strong>Optimistic updates</strong>: set a variable, send the command, clear it, and show <code>{&quot;coalesce&quot;: [&quot;$ui.pending&quot;, &quot;$saved&quot;]}</code>.</li></ul>
+<h2 id="components">Components</h2>
+<div class="table"><table><thead><tr><th>Kind</th><th>Components</th></tr></thead><tbody><tr><td>Layout</td><td><code>stack</code>, <code>layers</code>, <code>split</code> (two panes in landscape, stacked or hidden in portrait; <code>ratio</code> 0.2–0.8), <code>scroll</code>, <code>grid</code>, <code>list</code>, <code>section</code>, <code>card</code>, <code>each</code>, <code>if</code>, <code>pager</code>, <code>spacer</code>, <code>divider</code></td></tr><tr><td>Content</td><td><code>text</code>, <code>label</code>, <code>symbol</code>, <code>image</code>, <code>gallery</code>, <code>video</code>, <code>media</code>, <code>badge</code>, <code>stat</code>, <code>progress</code>, <code>gauge</code>, <code>chart</code>, <code>avatar</code>, <code>row</code>, <code>comment</code>, <code>empty</code>, <code>lyrics</code>, <code>clock</code>, <code>web</code></td></tr><tr><td>Controls</td><td><code>button</code>, <code>pill</code>, <code>menu</code>, <code>toggle</code>, <code>slider</code>, <code>scrubber</code>, <code>stepper</code>, <code>picker</code>, <code>field</code>, <code>link</code></td></tr></tbody></table></div>
+<h2 id="design-rules">Design rules</h2>
+<ul><li><strong>Glass only floats.</strong> <code>&quot;glass&quot;: true</code> / <code>&quot;variant&quot;: &quot;glass&quot;</code> (Liquid Glass on iPhone, a tonal surface on Android) is used only for floating controls in the bar and over media. Content sits on flat <code>card</code> and <code>section</code> surfaces.</li><li><strong>Landscape first.</strong> The phone is a control surface on its side. Use <code>split</code> for two panes, with a side rail of icon buttons for sections.</li><li><code>chrome: &quot;fullscreen&quot;</code> gives the app the whole content area down to the edge. Scrolls run under it, and backgrounds reach it while controls stay inside the margin.</li><li><code>height: &quot;screen&quot;</code> with <code>snap</code> makes paging cards.</li><li>Components keep each platform's own look. Layout rules (stacks, frames, <code>fill</code>, edges) behave the same on both.</li></ul>
+<h2 id="the-pc-island-part">The PC island part</h2>
+<p>An app can add a part to the PC island (see <code>island</code>): the resting pill shows the most important part (while music plays, the cover, title and a waveform in the cover's colour), and the expanded island lists one card per app.</p>
+<h2 id="app-store">App store</h2>
+<ul><li>Header &quot;Apps for <em>your island.</em>&quot; in serif, then a mono subline and a &quot;Publish an app ↗&quot; link.</li><li><strong>Categories</strong>: square dark cards with a hairline, a mono count (&quot;03 APPS&quot;), a rubber-hose illustration in white line art with gloved hands, the name, and ↗.</li><li><strong>Bundles</strong>: a wide carousel card (&quot;Audio essentials&quot;: three apps with glyph tiles, &quot;View bundle&quot;), with pause / ← / → and a <code>01 / 03</code> counter.</li><li><strong>Explore</strong>: a big search capsule with <code>/</code>, filter pills (All apps, Default apps, More developer apps, Made by users), and coloured app covers with an illustration and a mono <code>DESKTOP / 02</code> label.</li></ul>
+<h2 id="try-a-layout">Try a layout</h2>
+<p>The layout viewer (onbun.app/viewer) renders any <code>screen.json</code> in the browser at phone sizes with outlines, an inspector, the component tree, mock data and the activity log. Native fonts, symbols and controls differ on phones.</p>
+<sub>Distilled from Onbun's <code>docs/apps/README.md</code> and <code>components.md</code>. Captured live on onbun.app (viewer and app store).</sub>
+    </article>
+  </main>
+</body>
+</html>

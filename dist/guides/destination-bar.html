@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Destination bar. Three label-free icons sitting directly on the page background (no container, no floating capsule), the selected one on a soft pill. Loocal adds two sets of three you swipe between and drawn glyphs that animate when picked. Use as the primary navigation of a focused mobile app.">
+  <title>Destination bar · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/destination-bar.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/destination-bar">← Destination bar preview</a>
+      
+      <a href="../../md/components/destination-bar.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="destination-bar">Destination bar</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-body.jpg">Soma: Body, Questions, Plan, on the page</a> · Soma · web, sample data</li><li><a href="../../previews/img/loocal-chat-dark.jpg">Loocal: History, Chat, Settings</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-errand-light.jpg">Loocal: the Errands set, light</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">A focused app has very few places to go. The bar is <strong>three icons on the page itself</strong>: it has no background, border, blur or shadow, and it isn't a floating capsule. Only the selected icon gets a soft pill behind it, so the bar reads as part of the page.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li>Row <strong>300 pt wide</strong> (<code>min(300px, 100% − 48px)</code>), <strong>54 pt tall</strong>, centred, <code>justify-content: space-between</code>.</li><li>Each item is <strong>72 × 42</strong>, radius 21, with the icon at 20 pt and stroke 1.7.</li><li>Unselected icon: <code>#9a9a9a</code>. Selected: ink (<code>#161616</code> light / <code>#f4f4f4</code> dark) on a pill of <code>#efefef</code> light / <code>#1c1c1c</code> dark.</li><li>Bottom: <code>max(4px, safe-area-bottom − 14px)</code>. It sits low, in the home-indicator zone, because it has no container to lift.</li><li>The content above fades out softly before the bar (a gradient mask), rather than ending on a hard edge.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Three destinations.</strong> Need more? In Loocal's case, a second set of three: swipe the bar sideways to flip between <em>Chats</em> (History · Chat · Settings) and <em>Errands</em> (Results · Bot · Routines). Two small marks under the bar show which set you're on. The active mark stretches while you swipe, and the marks hide when you're not swiping.</li><li><strong>No labels.</strong> Each item has an accessibility label, and arrow keys, Home and End move between items (<code>role=&quot;tablist&quot;</code>).</li><li><strong>The pill moves, the icons don't.</strong> <code>matchedGeometryEffect</code> in one namespace per set, <code>spring(response: .38, damping: .78)</code>.</li><li><strong>Swipe physics.</strong> Past 45% of the width, or a flick faster than 380 pt/s, commits the flip and carries the finger's speed. Pulling past the end rubber-bands (<code>60 × (1 − 1/(d/60 × .55 + 1))</code>). The page underneath leans along with the bar and lands on the same spring (<code>interpolatingSpring(duration: .48, bounce: .04)</code>).</li><li><strong>Glyphs that react.</strong> The drawn icons fill in when picked: the bot's eyes cut through, the clock hands tick a full turn, the chat bubble rises like a sent message, and the gear turns an eighth. Each pops once (scale .82 → 1, bouncy). See the icons page for the SVGs.</li><li><strong>The double tap on the centre item</strong> is a second action: start a fresh chat, or focus the prompt.</li><li>Haptics: <code>.selection</code> on a change, and a light impact on a set flip.</li></ul>
+<h2 id="web">Web</h2>
+<pre><code class="language-html">&lt;div class=&quot;destination-bar&quot; role=&quot;tablist&quot; aria-label=&quot;Navigation&quot;&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-label=&quot;Body&quot;&gt;…&lt;/button&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-label=&quot;Questions&quot;&gt;…&lt;/button&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-label=&quot;Plan&quot;&gt;…&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<pre><code class="language-css">.destination-bar{position:absolute;z-index:8;left:50%;bottom:max(4px,calc(env(safe-area-inset-bottom) - 14px));transform:translateX(-50%);
+  width:min(300px,calc(100% - 48px));height:54px;display:flex;align-items:center;justify-content:space-between}
+.destination-bar button{width:72px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:21px;color:#9a9a9a;
+  transition:background .2s ease,color .2s ease}
+.destination-bar button[aria-selected=&quot;true&quot;]{background:#efefef;color:#161616}
+@media (prefers-color-scheme:dark){.destination-bar button[aria-selected=&quot;true&quot;]{background:#1c1c1c;color:#f4f4f4}}</code></pre>
+<h2 id="swiftui">SwiftUI</h2>
+<pre><code class="language-swift">HStack {
+    ForEach(tabs, id: \.self) { item in
+        Button { choose(item) } label: {
+            TabGlyph(tab: item, selected: item == selection)
+                .frame(width: 72, height: 42)
+                .background { if item == selection { Capsule().fill(Ink.fill).matchedGeometryEffect(id: &quot;pill&quot;, in: pill) } }
+                .contentShape(.capsule)
+        }
+        .buttonStyle(PressStyle(scale: 0.9))
+        .accessibilityLabel(item.label)
+        if item != tabs.last { Spacer(minLength: 0) }
+    }
+}
+.padding(.horizontal, 24)
+.frame(maxWidth: 348, minHeight: 54)
+.animation(.spring(response: 0.38, dampingFraction: 0.78), value: selection)</code></pre>
+<h2 id="variant-the-drop">Variant: the drop</h2>
+<p>Soma's secondary nav (focus between body regions) is a row of 38 pt icons with a black <strong>drop</strong> under the selected one. The drop springs between items (<code>cubic-bezier(.3,1.45,.45,1)</code> over .55s). Hold the drop to lift it (scale 1.12), then slide: it follows the finger every frame, stretches with speed (<code>scaleX 1 + s</code>, <code>scaleY 1 − .45 s</code>, s ≤ .3), and releases onto the nearest item.</p>
+<sub>Distilled from Soma's <code>destination-bar</code> and <code>ViewNav</code>, and Loocal's <code>DestinationBar</code>. Captured from Soma (web) and Loocal (iOS Simulator).</sub>
+    </article>
+  </main>
+</body>
+</html>

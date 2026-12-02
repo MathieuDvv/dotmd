@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="3D body. A low-poly planar human you drag to turn, pinch to zoom and tap to inspect, with a one-paragraph summary beside it, small points where measurements live, and a close-up panel (big number, unit, sparkline, one-line explanation, page dots) when you tap a region. Double-tap returns to the whole body. Use for health, fitness or any data that belongs to a place on the body or an object.">
+  <title>3D body · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/body-3d.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/body-3d">← 3D body preview</a>
+      
+      <a href="../../md/components/body-3d.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="3d-body">3D body</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/soma-body.gif">Rotate the body, zoom into Blood oxygen and swipe to the next measurement</a> · Soma · iOS Simulator Safari, sample data</li><li><a href="../../previews/img/soma-body.jpg">The 3D body and the daily summary</a> · Soma · web, sample data</li><li><a href="../../previews/img/soma-metric.jpg">The Blood oxygen measurement panel</a> · Soma · iOS Simulator Safari, sample data</li></ul>
+<p class="lede">One body, one summary, one conversation. The home screen of a health app is <strong>you</strong>: a faceted, low-poly human in graphite on black (white on white in light mode), wearing a single dark wristband where the watch is. Data lives on the body, not in cards.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li><strong>Status line</strong>: wearable battery (<code>▭ 82%</code>) on the left, the settings gear on the right.</li><li><strong>Date</strong>, small and underlined, then the <strong>summary</strong>: one paragraph in large text (&quot;You slept 7h 42m. Your resting heart rate is 58 bpm, a little lower than last week.&quot;). Nothing else on the page.</li><li><strong>The body</strong> fills the right side, cropped by the screen edge, with small grey <strong>points</strong> on regions that hold measurements.</li><li><strong>ASCII ocean</strong> behind everything at low opacity (see <code>ascii-field</code>).</li><li><strong>Destination bar</strong> at the bottom (see <code>destination-bar</code>). With <em>Focus shortcuts</em> on, a second row of icons sits above it on a black capsule with a white drop: Home, Sleep, Heart, Health, Effort and Device.</li></ul>
+<h2 id="interaction">Interaction</h2>
+<div class="table"><table><thead><tr><th>Gesture</th><th>Does</th></tr></thead><tbody><tr><td>Drag</td><td>turns the body around its vertical axis, with inertia</td></tr><tr><td>Pinch / scroll</td><td>zooms. Zooming into any region hides the overview summary</td></tr><tr><td>Tap a region or point</td><td>flies the camera to a close-up, and the summary becomes a <strong>measurement panel</strong></td></tr><tr><td>Swipe the panel</td><td>next measurement for that region (page dots show how many)</td></tr><tr><td>Double-tap / &quot;× All of you&quot;</td><td>back to the whole body</td></tr></tbody></table></div>
+<h2 id="measurement-panel">Measurement panel</h2>
+<p><code>× All of you</code> (back), the measurement name (&quot;Blood oxygen&quot;), a <strong>big number</strong> with a small unit (<code>98 %</code>, <code>14.2 br/min</code>), a thin <strong>teal sparkline</strong> of recent nights, a one-line plain explanation (&quot;Average SpO₂ during your main sleep.&quot;), and page dots.</p>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>Missing stays <code>—</code>, zero stays 0</strong>, and source timestamps stay visible.</li><li>The body is an illustration, not a diagnosis. You choose the male or female body at onboarding (see <code>onboarding</code>), and only the illustration changes.</li><li>The camera always eases in (expo-out, ~0.8 s) and never cuts.</li><li>One accent only, the teal of the sparkline, used for data and nothing else.</li></ul>
+<h2 id="build-notes">Build notes</h2>
+<p>Three.js scene with a baked, static, normalised low-poly mesh (a CC-BY planar human rig, relaxed arm pose, white materials) lit from the top left so the facets read. Rotation is clamped to the Y axis. Region hit-testing uses named mesh groups. The wristband is a separate dark mesh. Credit the model in Settings.</p>
+<sub>Distilled from Soma (<code>Body.tsx</code>, <code>App.tsx</code>, <code>styles.css</code>). Captured live (web, sample data) and in iOS Simulator Safari.</sub>
+    </article>
+  </main>
+</body>
+</html>

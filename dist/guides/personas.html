@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Personas. Up to three named system prompts, each with an icon for chat and a bot body (shape and tint) for agent errands. Switched by holding the send button (a capsule unrolls leftward) or holding the errand bot (an arc of persona bots fans out). Use for switchable AI personalities, roles or agent profiles.">
+  <title>Personas · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/personas.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/personas">← Personas preview</a>
+      <a href="../../#/icons/loocal-agents">Icon assets</a>
+      <a href="../../md/components/personas.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="personas">Personas</h1>
+<h2 id="reference-captures">Reference captures</h2>
+<ul><li><a href="../../previews/img/loocal-persona-arc.jpg">Hold the errand bot to bring up the persona arc</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-persona-errands.jpg">Choose the bot’s shape and tint in the Errands editor</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-persona-arc.gif">The persona bots fan out above the errand bot</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-persona-custom.gif">Switch to Errands and try different shapes and tints</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-personas.jpg">Settings › Personas</a> · Loocal · iOS Simulator</li><li><a href="../../previews/img/loocal-persona-editor.jpg">The Chat tab edits the persona’s icon and instructions</a> · Loocal · iOS Simulator</li></ul>
+<p class="lede">A persona is a <strong>named system prompt with a face</strong>. You can have up to three. The active one replaces the default prompt for every reply, and the composer then reads &quot;Ask ⟨persona⟩&quot;. There's no settings dive to switch: you <strong>hold the thing you'd press anyway</strong>.</p>
+<h2 id="switch-in-chat-hold-send">Switch in chat: hold Send</h2>
+<p>The send button doubles as the persona switcher, in the same language as the model selector: one capsule that only grows sideways.</p>
+<ul><li><strong>Tap</strong> sends.</li><li><strong>Press and hold</strong>: a black capsule unrolls <strong>leftward</strong> out of the button, holding the persona icons in a row. From the button outward: ×, the loop mark (no persona, the default prompt), the personas, and + (new persona).</li><li><strong>Slide</strong> along it and a white ink circle glides under the icon you're on. <strong>Release</strong> to pick.</li><li>Releasing on the button itself leaves the capsule open for a tap.</li><li>It closes with the same unroll, reversed.</li></ul>
+<h2 id="switch-for-errands-hold-the-bot">Switch for errands: hold the bot</h2>
+<p>On the errand page, <strong>hold the big bot</strong>. The headline changes to &quot;Who's <em>going?</em>&quot;, and an <strong>arc</strong> of persona bots fans out above it inside a dark rounded band, with + at the end. Slide to a bot and let go: that persona runs the errand. The big bot follows your finger with its eyes while you choose.</p>
+<h2 id="customise">Customise</h2>
+<p>Settings › Personas lists them as cards: the persona's bot with its chat icon in a small badge, the name, the first lines of the instructions, and a dashed &quot;+ New persona · 2 of 3&quot; card. The note under it is &quot;Hold the send button, or the errand bot, to switch personas&quot;.</p>
+<p>The editor is a sheet (Cancel / Save) with the persona big at the top and a <strong>Chat | Errands</strong> segmented control:</p>
+<div class="table"><table><thead><tr><th>Tab</th><th>Picks</th></tr></thead><tbody><tr><td>Chat</td><td><strong>Icon in chat</strong>: 16 line icons in 44 pt circles (sparkles, brain, book, pen, briefcase, heart, leaf, flame, moon, cup, cap, masks, terminal, globe, note, camera). The picked one inverts to white.</td></tr><tr><td>Errands</td><td><strong>Shape</strong> (pebble, round, squircle, capsule, droplet, rounded triangle) and <strong>Colour</strong> (ink, terracotta, sage, slate blue, plum, ochre: muted, so bots still sit quietly in a monochrome app)</td></tr></tbody></table></div>
+<p>Both tabs keep <strong>Name</strong> and <strong>Instructions</strong> (with a counter, <code>106 / 2,000</code>). The preview bot reacts with a happy face each time you change something.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>Three at most. A fourth is a sign you want a different app.</li><li>No persona is a choice too: the loop mark always sits next to the button.</li><li>The persona's icon is used in chat, and its body is used for errands. Don't mix them.</li><li>Tints stay muted (≈ 50% saturation) so they read in both light and dark.</li></ul>
+<sub>Distilled from Loocal's <code>SendControl.swift</code>, <code>Persona.swift</code>, <code>Errands.swift</code> and the persona editor. Captured in the iOS Simulator.</sub>
+    </article>
+  </main>
+</body>
+</html>

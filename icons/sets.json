@@ -1,0 +1,10 @@
+[
+  {"id": "peek", "title": "Peek", "note": "Rounded, but drawn from straight lines and small corners, with a few Y2K touches: four-point glints, a lens highlight, a hex-nut gear. 24 pt grid, stroke 1.5, round caps.", "grid": 24, "stroke": true},
+  {"id": "loocal", "title": "Loocal", "note": "Drawn tab glyphs in the weight of SF Symbols. Each has a picked (filled) version where the inner marks cut through. In the app they pop, tick or turn when chosen.", "grid": 24, "stroke": true},
+  {"id": "loocal-agents", "title": "Loocal Agents", "note": "Errand bot moods, persona shapes and tints rendered by Loocal.", "format": "png"},
+  {"id": "loocal-islands", "title": "Loocal Tool Islands", "note": "Tool, attachment and integration capsules rendered by Loocal.", "format": "png", "wide": true},
+  {"id": "onbun", "title": "Onbun", "note": "The island's stroke icons (stroke 1.7) and its ghost face.", "grid": 24, "stroke": true},
+  {"id": "midna", "title": "Midna", "note": "The Midna hood, Rupee gem and media controls from the menu bar and widgets. Filled glyphs on a 24-unit grid.", "grid": 24, "stroke": false},
+  {"id": "midna-dock", "title": "Midna Dock", "note": "The Downloads stack and Recycle Bin artwork, drawn with frost, glass and paper on a 38-unit grid.", "grid": 38, "stroke": false},
+  {"id": "marks", "title": "Marks", "note": "App marks.", "grid": 1024, "stroke": false}
+]

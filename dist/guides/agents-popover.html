@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Agents popover. A compact list of the coding agents (Claude Code, Codex) running on this machine, showing what each is doing now, its last few steps, and a pulsing status dot (working, waiting for you, idle), opened from a small pill in the toolbar. Use to surface background agents, builds or jobs inside another app without a dashboard.">
+  <title>Agents popover · Technical guide · dot.md</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" type="text/markdown" href="../../md/components/agents-popover.md">
+</head>
+<body>
+  <main class="technical">
+    <nav aria-label="Guide links">
+      <a href="../../#/agents-popover">← Agents popover preview</a>
+      
+      <a href="../../md/components/agents-popover.md">Markdown</a>
+    </nav>
+    <article class="md">
+<h1 id="agents-popover">Agents popover</h1>
+<h2 id="references">References</h2>
+<ul><li><a href="../../icons/peek/agents.svg">Peek’s Agents toolbar glyph</a></li><li>Native sources: <code>AgentsView.swift</code> and <code>AgentMonitor.swift</code>.</li></ul>
+<p class="lede">Coding agents run in terminals you can't see. The browser shows them in one small place: a <strong>pill in the toolbar</strong>, present only while agents are running, which opens a <strong>360 pt popover</strong>, one row per session.</p>
+<h2 id="anatomy">Anatomy</h2>
+<ul><li><strong>Header</strong>: &quot;Agents&quot; (13 semibold) and &quot;Running on this Mac&quot; (11, secondary), with 10 pt of space before the list.</li><li><strong>Row</strong> (radius 8, continuous), padding 7 / 8:</li><li>a <strong>7 pt status dot</strong>: green = working (pulses, opacity 1 ↔ .35 over 0.9 s, autoreverse), orange = waiting for you, tertiary grey = idle</li><li><strong>title</strong>: the session's own title, 12.5 semibold, truncated</li><li><strong>meta</strong>: <code>Claude Code · project-folder · Working · 2 min ago</code>, 11 secondary</li><li><strong>last 3 steps</strong>, newest first, 11.5. The first is in label colour and the others are tertiary: &quot;Edit Tab.swift&quot;, &quot;Run swift build&quot;, &quot;Search for LittlePeek&quot;</li><li><strong>Footer</strong> (11, tertiary): the state of the browser's MCP server. &quot;Peek MCP is off · turn it on in Settings › AI to share tabs&quot;, &quot;Peek MCP is on · no agent connected yet&quot;, or &quot;Using your tabs: Claude Code&quot;.</li><li>Hover: <code>label colour @ 6%</code> behind the row. Click: reveal the project folder in Finder.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<ul><li>Watches only while AI is on and the pill is wanted. It checks every few seconds and re-reads a transcript only when the file has changed.</li><li>It reads the <strong>end</strong> of each transcript (Claude Code JSONL, Codex rollouts) to get the title, folder, latest tool calls and whether the task is complete. Tool calls are turned into short verb phrases.</li><li>A transcript that has been untouched for a while means the session is open but idle.</li><li>The &quot;2 min ago&quot; keeps counting while the popover is open (20 s timer).</li><li>Accessibility: each row is a button labelled &quot;title, kind, state. activity&quot;.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>Show nothing when nothing is running. No empty pill.</li><li>Never more than three steps per row, and plain verbs, not raw JSON.</li><li>Colour is status only (green, orange, grey). Everything else is system label colours.</li></ul>
+<sub>Distilled from Peek's <code>AgentsView.swift</code> and <code>AgentMonitor.swift</code>.</sub>
+    </article>
+  </main>
+</body>
+</html>
