@@ -4,6 +4,7 @@
 import { readdir, readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { join, relative, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import '../assets/md.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -166,3 +167,13 @@ await writeFile(join(root, 'dist/icons.json'), JSON.stringify({ count: iconFiles
 await writeFile(join(root, 'dist/dotmd-icons.zip'), zip(iconFiles));
 console.log(`built ${iconFiles.length} icon assets → dist/icons.json, dist/dotmd-icons.zip`);
 console.log(`built ${entries.length} guides → dist/guides, dist/index.json, dist/all.md, dist/dotmd-skills.zip`);
+
+// Version asset URLs by content so Pages' 10-minute cache never pairs new HTML with old scripts.
+const versions = {};
+for (const name of ['theme.js', 'md.js', 'dot.js', 'app.js', 'site.css']) {
+  versions[name] = createHash('sha1').update(await readFile(join(root, 'assets', name))).digest('hex').slice(0, 8);
+}
+const stamp = html => html.replace(/(assets\/)(theme\.js|md\.js|dot\.js|app\.js|site\.css)(\?v=\w+)?(?=")/g, (_, dir, name) => `${dir}${name}?v=${versions[name]}`);
+const indexPath = join(root, 'index.html');
+await writeFile(indexPath, stamp(await readFile(indexPath, 'utf8')));
+await Promise.all(entries.map(async entry => writeFile(join(root, entry.guide), stamp(await readFile(join(root, entry.guide), 'utf8')))));

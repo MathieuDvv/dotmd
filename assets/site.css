@@ -120,7 +120,7 @@ body[data-view=home] .top { display: none }
 .gh-link { color: #fff; border-radius: 10px }
 .gh-link:hover { color: #fff; opacity: .78 }
 .gh-link[hidden] { display: none }
-.gh-mark { width: 17px; height: 17px; fill: currentColor; stroke: none }
+.gh-mark { width: 18px; height: 18px; fill: currentColor; stroke: none }
 .top .gh-link { width: 44px; justify-content: center; margin-inline-start: -22px; color: #fff }
 .component-actions { display: flex; align-items: center; gap: 6px }
 .thumb { position: relative; display: grid; place-items: center; aspect-ratio: 4/3; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel) }
